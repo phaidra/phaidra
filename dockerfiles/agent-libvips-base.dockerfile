@@ -1,4 +1,4 @@
-FROM ubuntu:jammy-20260210.1
+FROM ubuntu:26.04
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN <<EOF
