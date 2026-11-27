@@ -7,6 +7,7 @@ use base 'Mojolicious::Controller';
 use Mojo::ByteStream qw(b);
 use Mojo::JSON       qw(encode_json decode_json);
 use PhaidraAPI::Model::Jsonld;
+use PhaidraAPI::Model::Authorization;
 use PhaidraAPI::Model::Util;
 use Time::HiRes qw/tv_interval gettimeofday/;
 use Data::UUID;
@@ -320,6 +321,14 @@ sub get_template {
       '$or' => [{owner => $owner}, {public => true}]
     }
   );
+
+  unless ($tres) {
+    my $authz_model = PhaidraAPI::Model::Authorization->new;
+    my $decision    = $authz_model->check_action($self, 'admin_templates_read', {});
+    if ($decision->{allow}) {
+      $tres = $self->mongo->get_collection('jsonldtemplates')->find_one({tid => $self->stash('tid')});
+    }
+  }
 
   $res->{template} = $tres;
 
