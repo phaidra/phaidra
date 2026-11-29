@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Solr managed schema - automatically generated - DO NOT EDIT -->
+<!-- Solr managed schema -->
 <schema name="phaidra-schema" version="1.6">
   <uniqueKey>pid</uniqueKey>
   <fieldType name="binary" class="solr.BinaryField"/>
