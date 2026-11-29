@@ -384,7 +384,7 @@ services:
 
   ############### solr ###############
   solr:
-    image: phaidraorg/solr-dist:d0dbcd75
+    image: phaidraorg/solr-dist:ceb81b19
     <<: [*common, *logs]
     volumes:
       - solr:/var/solr
