@@ -91,7 +91,7 @@ export default {
     },
     postLoadUwmetadata: function (self, uwmetadata) {
       let lic = this.findNodeRec('uwm_rights_license', 'uwm', uwmetadata)
-      if (lic && lic.ui_value && (lic.ui_value !== 'http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/voc_21/1')) {
+      if (!this.user.isadmin && lic && lic.ui_value && (lic.ui_value !== 'http://phaidra.univie.ac.at/XML/metadata/lom/V1.0/voc_21/1')) {
         lic.disabled = true
       }
       this.sortUwmetadata(uwmetadata, '', this.$i18n.locale)

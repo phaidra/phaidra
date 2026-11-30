@@ -87,7 +87,7 @@ export default {
             f.isParentSelectionDisabled = this.instanceconfig.isParentSelectionDisabled || false
           }
           if (f.predicate === "edm:rights") {
-            if (f.value !== "http://rightsstatements.org/vocab/InC/1.0/") {
+            if (!this.user.isadmin && f.value !== "http://rightsstatements.org/vocab/InC/1.0/") {
               f.disabled = true;
             }
           }
@@ -97,7 +97,9 @@ export default {
           }
           if (f.id && typeof f.id === "string" && f.id.includes("license") && f.value !== "http://rightsstatements.org/vocab/InC/1.0/") {
             f.removable = false
-            f.readonly = true
+            if (!this.user.isadmin) {
+              f.readonly = true
+            }
           }
           if (f.id && typeof f.id === "string" && f.id.includes("mime-type")) {
             f.removable = false
