@@ -1776,6 +1776,7 @@ sub _add_reverse_relations {
   $r = $c->ua->get($urlget)->result;
   if ($r->is_success) {
     for my $d (@{$r->json->{response}->{docs}}) {
+      next if $d->{cmodel} eq 'Book';
       push @{$index->{ismemberof}}, $d->{pid};
     }
   }
