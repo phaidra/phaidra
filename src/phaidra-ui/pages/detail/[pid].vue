@@ -1241,7 +1241,8 @@
                 <li class="mb-6" v-if="
                   (downloadable && objectInfo.readrights) ||
                   objectInfo.cmodel === 'Collection' ||
-                  objectInfo.cmodel === 'Resource'
+                  objectInfo.cmodel === 'Resource' ||
+                  (objectInfo.cmodel === 'Book' && objectInfo.dc_format && objectInfo.dc_format.length)
                 ">
                   <v-card tile>
                     <v-card-title
