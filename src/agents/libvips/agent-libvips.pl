@@ -340,6 +340,7 @@ sub process_image
 
       my $tr_img = $tmp_img;
       my $cast_img;
+      my $oriented_img;
 
       # Detect mimetype so we can special-case GIFs (tmp filenames have no extension)
       my $mime_type = `file -b --mime-type "$tmp_img" 2>/dev/null`;
@@ -369,15 +370,31 @@ sub process_image
         my $test_icc= `identify -quiet -format "%r" "$tr_img"`;
         $test_icc =~ s/^\s+|\s+$//g;
         print scalar localtime(), " ", "Color profile [$test_icc]\n";
+
+        $oriented_img = $tmp_img.'.autorot.v';
+        my @autorot= (qw(/usr/bin/vips autorot), $tmp_img, $oriented_img);
+        my $autorot= join (' ', @autorot);
+        print scalar localtime(), " ", "autorot: [$autorot]\n";
+        my $autorot_txt= `@autorot 2>&1`;
+        print scalar localtime(), " ", "autorot_txt=[$autorot_txt]\n";
+        if (-s $oriented_img) {
+          $tr_img = $oriented_img;
+        } else {
+          print scalar localtime(), " ", "ATTN: autorot failed, continuing with stored pixels: $autorot_txt\n";
+          unlink $oriented_img if -e $oriented_img;
+          $oriented_img = undef;
+        }
+
         if ($test_icc eq "DirectClass sRGB") {
           # transform color profile
-          $tr_img = $tmp_img.'.v';
-          my @tr= (qw(/usr/bin/vips icc_transform --input-profile=sRGB.icm --embedded=true), $tmp_img, $tr_img, 'sRGB.icm');
+          my $icc_out = $tmp_img.'.v';
+          my @tr= (qw(/usr/bin/vips icc_transform --input-profile=sRGB.icm --embedded=true), $tr_img, $icc_out, 'sRGB.icm');
           my $tr= join (' ', @tr);
           print scalar localtime(), " ", "tr: [$tr]\n";
           my $tr_txt= `@tr 2>&1`;
           print scalar localtime(), " ", "tr_txt=[$tr_txt]\n";
           @tr_lines= x_lines ($tr_txt);
+          $tr_img = $icc_out;
           unless (-s $tr_img)
             {
               my $error_msg = "Could not save transformed image using icc_transform: $tr_txt";
@@ -439,6 +456,7 @@ sub process_image
       my @out_st= stat(_);
       # TODO: check ....
 
+      unlink ($oriented_img) if (defined $oriented_img && -f $oriented_img);
       unlink ($tr_img);
       unlink ($cast_img);
       unlink ($tmp_img) if (-f $tmp_img);
