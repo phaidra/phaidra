@@ -109,7 +109,7 @@ There are 3 ways in which a controlled vocabulary can be integrated to PHAIDRA.
 
 * via external API (examples: Basisklassifikation, GND, Geonames, ...)
 * via PHAIDRA API (examples: Thema, ISO-639-2, ...)
-* directly in the `vocabulary` module of the [phaidra-vue-components store](https://github.com/phaidra/phaidra/blob/main/src/phaidra-vue-components/src/store/modules/vocabulary.js).
+* directly in the `vocabulary` module of the [phaidra-vue-components store](https://github.com/phaidra/phaidra/blob/main/src/phaidra-vue-components/src/stores/vocabulary.js).
 
 The `vocabularies` configuration field enables the overload of any of the vocabularies defined in the store.
 
