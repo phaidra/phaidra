@@ -1544,6 +1544,13 @@ sub _get {
   my $dssres = $fedora_model->getDatastreamAttributes($c, $pid, 'OCTETS');
   if ($dssres->{status} == 200) {
     $index{size} = $dssres->{size};
+    if ($index{cmodel} eq 'Page') {
+      unless ($index{dc_format} && @{$index{dc_format}}) {
+        if ($dssres->{mimetype}) {
+          push @{$index{dc_format}}, $dssres->{mimetype};
+        }
+      }
+    }
   }
 
   # pid
