@@ -838,6 +838,9 @@
         "bibo:issue": {
           "$ref": "#/$defs/array-of-strings-or-lang-values"
         },
+        "bibo:edition": {
+          "$ref": "#/$defs/array-of-strings-or-lang-values"
+        },
         "bf:soundCharacteristic": {
           "$ref": "#/$defs/array-of-strings-or-lang-values"
         },
