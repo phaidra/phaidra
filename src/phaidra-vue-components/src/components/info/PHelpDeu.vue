@@ -954,6 +954,16 @@
             <p>Nach dem Speichern wird der DOI in den Metadaten des Objekts hinterlegt und automatisch im Bereich Zitierfähige Links angezeigt.</p>
             <p>Weitere Informationen zu DOIs finden Sie in Kapitel 5 Persistente Identifikatoren in PHAIDRA.</p>
 
+            <h4>8.1.1. Metadaten mehrerer Objekte bearbeiten</h4>
+            <p>Power User und Administrator*innen können dieselbe Metadatenänderung sicher auf mehrere Suchergebnisse anwenden. Wählen Sie die Objekte unter Suchen oder Meine Objekte aus, öffnen Sie Auswahl und wählen Sie Metadaten bearbeiten.</p>
+            <ol>
+              <li>Fügen Sie unter Zu entfernende Felder / Werte alle Feldwerte hinzu, die entfernt werden sollen. Ein Wert wird nur bei exakter Übereinstimmung entfernt.</li>
+              <li>Fügen Sie unter Hinzuzufügende Felder / Werte alle neuen Feldwerte hinzu. Bereits vorhandene gleiche Werte werden nicht dupliziert.</li>
+              <li>Um einen Wert zu ersetzen, fügen Sie dasselbe Feld in beiden Formularen hinzu und tragen Sie dort den alten bzw. neuen Wert ein. Der neue Wert wird nur hinzugefügt, wenn der alte Wert vorhanden ist.</li>
+              <li>Klicken Sie auf Weiter, prüfen Sie die Liste der berechtigten Objekte und klicken Sie auf Starten. Benutzer*innen ohne Administratorrolle können nur eigene ausgewählte Objekte bearbeiten.</li>
+            </ol>
+            <p>Die Liste zeigt erfolgreich bearbeitete, fehlgeschlagene und übersprungene Objekte. Stoppen pausiert die Warteschlange nach dem aktuellen Objekt; Weiter setzt sie fort. Der Fortschritt bleibt im Browser erhalten, bis Editor schließen gewählt wird. Titel, alternative Identifikatoren, Ressourcentypen und technische Felder stehen für die Massenbearbeitung nicht zur Verfügung. Außer für Administrator*innen kann eine Lizenz nur geändert werden, wenn aktuell Alle Rechte vorbehalten ausgewählt ist.</p>
+
             <h3>8.2. Objekt zu einer Collection hinzufügen</h3>
             <p>Digitale Objekte können einer oder mehreren Collections zugeordnet werden. Dies kann ebenfalls über den Bearbeitungsbereich eines Objekts geschehen. Da Collections eine zentrale Strukturierungsfunktion in PHAIDRA einnehmen, werden die Details zur Arbeit mit Collections ausführlich in Kapitel 9 Collections behandelt.</p>
             <p>Im Folgenden wird kurz beschrieben, wie Sie ein Objekt aus der Detailansicht heraus einer Collection hinzufügen können.</p>

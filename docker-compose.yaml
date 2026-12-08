@@ -467,11 +467,13 @@ services:
         - action: sync
           path: ./src/phaidra-ui
           target: /usr/local/phaidra/phaidra-ui
+          initial_sync: true
           ignore:
             - node_modules/
         - action: sync
           path: ./src/phaidra-vue-components
           target: /usr/local/phaidra/phaidra-vue-components
+          initial_sync: true
           ignore:
             - node_modules/
         - action: rebuild

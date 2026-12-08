@@ -71,3 +71,20 @@ capabilities contains cap if {
 	data.phaidra.authz.inactive.can_manage
 	cap := "inactive_objects_manage"
 }
+
+bulk_metadata_edit_allowed if {
+	helpers.is_admin
+}
+
+bulk_metadata_edit_allowed if {
+	helpers.is_superuser
+}
+
+bulk_metadata_edit_allowed if {
+	helpers.role_granted("power_user")
+}
+
+capabilities contains cap if {
+	bulk_metadata_edit_allowed
+	cap := "bulk_metadata_edit"
+}

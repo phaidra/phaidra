@@ -203,7 +203,10 @@ sub _legacy_action_fallback {
     my $can_create = $username
       && ($is_admin
       || grep {$_ eq 'uploader' || $_ eq 'curated_uploader' || $_ eq 'unrestricted_uploader'} @roles);
-    $decision->{capabilities} = $can_create ? ['create'] : [];
+    my @capabilities = $can_create ? ('create') : ();
+    push @capabilities, 'bulk_metadata_edit'
+      if $is_admin || grep {$_ eq 'superuser' || $_ eq 'power_user'} @roles;
+    $decision->{capabilities} = \@capabilities;
   }
   return $decision;
 }

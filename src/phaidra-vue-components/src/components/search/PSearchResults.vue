@@ -22,6 +22,9 @@
             <v-list-item @click="$refs.removecollectiondialog.open()">
               <v-list-item-title>{{ $t('Remove from collection') }} ...</v-list-item-title>
             </v-list-item>
+            <v-list-item v-if="canBulkEditMetadata" @click="openBulkMetadataEditor">
+              <v-list-item-title>{{ $t('Edit metadata...') }}</v-list-item-title>
+            </v-list-item>
           </v-list>
         </v-menu>
       </v-row>
@@ -125,6 +128,7 @@ import ListDialog from '../select/ListDialog'
 import CollectionDialog from '../select/CollectionDialog'
 import objectMixin from '../../mixins/object'
 import phaidraNavigation from '../../mixins/phaidraNavigation'
+import { BULK_METADATA_STORAGE_KEY, createBulkJobItems, saveBulkJob } from '../../utils/bulkJob.js'
 
 export default {
   name: 'p-search-results',
@@ -150,6 +154,9 @@ export default {
   computed: {
     instance: function () {
       return useRootStore().instanceconfig
+    },
+    canBulkEditMetadata: function () {
+      return useRootStore().capabilities.includes('bulk_metadata_edit')
     }
   },
   data () {
@@ -329,7 +336,8 @@ export default {
           }
           this.selection.push({
             pid: doc.pid,
-            title: t
+            title: t,
+            owner: doc.owner
           })
         }
       } else {
@@ -358,7 +366,8 @@ export default {
           }
           this.selection.push({
             pid: d.pid,
-            title: t
+            title: t,
+            owner: d.owner
           })
         }
       }
@@ -388,7 +397,7 @@ export default {
               }
             }
             if (add) {
-              let nd = { pid: d.pid, title: '' }
+              let nd = { pid: d.pid, title: '', owner: d.owner }
               if (d.dc_title) {
                 nd.title = d.dc_title[0]
               }
@@ -397,6 +406,13 @@ export default {
           }
         }
       }
+    },
+    openBulkMetadataEditor: function () {
+      saveBulkJob(window.localStorage, {
+        phase: 'configure',
+        items: createBulkJobItems(this.selection)
+      }, BULK_METADATA_STORAGE_KEY)
+      this.$router.push(this.localeLocation({ path: '/bulk-metadata' }))
     }
   }
 }

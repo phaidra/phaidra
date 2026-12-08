@@ -952,6 +952,16 @@
             <p>After saving, the DOI is stored in the object’s metadata and automatically displayed in the Other links and identifiers section.</p>
             <p>Further information on DOIs can be found in Chapter 5, Persistent Identifiers in PHAIDRA.</p>
 
+            <h4>8.1.1. Editing metadata for multiple objects</h4>
+            <p>Power users and administrators can safely apply the same metadata change to several search results. Select the objects in Search or My Objects, open Selected results and choose Edit metadata.</p>
+            <ol>
+              <li>Under Fields / values to remove, add every field value that should be removed. A value is removed only when it matches exactly.</li>
+              <li>Under Fields / values to add, add every new field value. Existing equal values are not duplicated.</li>
+              <li>To replace a value, add the same field to both forms and enter the old and new value respectively. The new value is added only if the old value exists.</li>
+              <li>Click Continue, review the list of eligible objects, and click Start. Non-administrators can edit only their own selected objects.</li>
+            </ol>
+            <p>The list shows successful, failed and skipped objects. Stop pauses the queue after the current object; Continue resumes it. Progress is retained in the browser until Close editor is selected. Titles, alternative identifiers, resource types and technical fields are not available for bulk editing. Except for administrators, a license can be changed only when the current license is All rights reserved.</p>
+
             <h3>8.2. Adding an object to a collection</h3>
             <p>Digital objects can be assigned to one or more collections. This can also be done via an object’s editing area. As collections play a central structuring role in PHAIDRA, details on working with collections are covered in detail in Chapter 9: Collections.</p>
             <p>The following section briefly describes how to add an object to a collection from the detailed view.</p>

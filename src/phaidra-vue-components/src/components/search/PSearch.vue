@@ -370,7 +370,7 @@ export default {
         let params = buildParams(this, ands)
         params.page = 0
         params.rows = this.total
-        params.fl = ['pid', 'dc_title']
+        params.fl = ['pid', 'dc_title', 'owner']
         try {
           useRootStore().setLoading(true)
           let response = await this.$axios.request({

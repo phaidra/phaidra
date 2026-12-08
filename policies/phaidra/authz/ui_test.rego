@@ -41,3 +41,21 @@ test_regular_user_cannot_skip_validation if {
 		"subject": {"username": "user", "authenticated": true, "roles": []},
 	} with data.phaidra.config as role_config
 }
+
+test_power_user_can_bulk_edit_metadata if {
+	"bulk_metadata_edit" in ui.capabilities with input as {
+		"subject": {"username": "power-user", "authenticated": true, "roles": ["power_user"]},
+	} with data.phaidra.config as role_config
+}
+
+test_admin_can_bulk_edit_metadata if {
+	"bulk_metadata_edit" in ui.capabilities with input as {
+		"subject": {"username": "admin", "authenticated": true, "roles": ["admin"]},
+	} with data.phaidra.config as role_config
+}
+
+test_regular_user_cannot_bulk_edit_metadata if {
+	not "bulk_metadata_edit" in ui.capabilities with input as {
+		"subject": {"username": "user", "authenticated": true, "roles": []},
+	} with data.phaidra.config as role_config
+}

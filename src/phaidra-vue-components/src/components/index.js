@@ -83,6 +83,7 @@ import PMRights from './management/PMRights'
 import PMRelationships from './management/PMRelationships'
 import PMObjectMembers from './management/PMObjectMembers'
 import PMCollectionMembers from './management/PMCollectionMembers'
+import PMBulkEditor from './management/PMBulkEditor'
 import PTemplates from './templates/PTemplates'
 import PLists from './lists/PLists'
 import PDList from './lists/PDList'
@@ -181,6 +182,7 @@ const Components = {
   PMRelationships,
   PMObjectMembers,
   PMCollectionMembers,
+  PMBulkEditor,
   PTemplates,
   PLists,
   PDList,
