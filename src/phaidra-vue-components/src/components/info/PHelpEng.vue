@@ -1016,6 +1016,16 @@
               <li>Click Save → The changes take effect immediately.</li>
             </ol>
 
+            <h4>8.4.1. Editing access rights for multiple objects</h4>
+            <p>Power users and administrators can safely apply access restrictions to multiple search results. Select the objects in Search or My Objects, open Selected results and choose Edit access rights.</p>
+            <ol>
+              <li>Under Access restrictions to remove, define the exact rules to remove.</li>
+              <li>Under Access restrictions to add, define the rules to add. Equal existing rules are not duplicated.</li>
+              <li>To replace a rule, including changing its expiration date, add the same rule type to both forms and enter the old and new rule respectively. The new rule is added only when the old rule exists.</li>
+              <li>Click Continue, review the eligible objects, and click Start. Non-administrators can edit only their own selected objects. Collections are excluded because their metadata cannot be access-restricted.</li>
+            </ol>
+            <p>A rule matches only when its type, value and expiration date are equal. A rule without an expiration date therefore does not match the same rule with an expiration date. The list marks successful, failed and skipped objects. Stop pauses the queue after the current object; Continue resumes it. Progress is retained in the browser until Close editor is selected.</p>
+
             <h3>8.5. Establishing links to other objects</h3>
             <p>Whilst the Upload Related Object function (see Chapter 8 Editing objects retrospectively → 8.3.) is used to create a new related object, the Connections function can be used to establish a relationship with an existing object in PHAIDRA. This allows to create content-related, technical or structural connections retrospectively – regardless of when the object was uploaded.</p>
             <p><strong>Available connection types</strong></p>

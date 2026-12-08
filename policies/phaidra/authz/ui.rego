@@ -88,3 +88,8 @@ capabilities contains cap if {
 	bulk_metadata_edit_allowed
 	cap := "bulk_metadata_edit"
 }
+
+capabilities contains cap if {
+	bulk_metadata_edit_allowed
+	cap := "bulk_access_rights_edit"
+}

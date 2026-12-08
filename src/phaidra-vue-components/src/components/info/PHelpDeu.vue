@@ -1018,6 +1018,16 @@
               <li>Klick auf Speichern → Die Änderungen werden unmittelbar aktiv.</li>
             </ol>
 
+            <h4>8.4.1. Zugangsberechtigungen mehrerer Objekte bearbeiten</h4>
+            <p>Power User und Administrator*innen können Zugangsbeschränkungen sicher auf mehrere Suchergebnisse anwenden. Wählen Sie die Objekte unter Suchen oder Meine Objekte aus, öffnen Sie Auswahl und wählen Sie Zugangsberechtigungen bearbeiten.</p>
+            <ol>
+              <li>Definieren Sie unter Zu entfernende Zugangsbeschränkungen die exakt zu entfernenden Regeln.</li>
+              <li>Definieren Sie unter Hinzuzufügende Zugangsbeschränkungen die neuen Regeln. Bereits vorhandene gleiche Regeln werden nicht dupliziert.</li>
+              <li>Um eine Regel zu ersetzen oder ihr Ablaufdatum zu ändern, fügen Sie denselben Regeltyp in beiden Formularen hinzu und tragen Sie dort die alte bzw. neue Regel ein. Die neue Regel wird nur hinzugefügt, wenn die alte Regel vorhanden ist.</li>
+              <li>Klicken Sie auf Weiter, prüfen Sie die Liste der berechtigten Objekte und klicken Sie auf Starten. Benutzer*innen ohne Administratorrolle können nur eigene ausgewählte Objekte bearbeiten. Collections werden ausgeschlossen, weil ihre Metadaten nicht zugangsbeschränkt werden können.</li>
+            </ol>
+            <p>Eine Regel stimmt nur überein, wenn Regeltyp, Wert und Ablaufdatum gleich sind. Eine Regel ohne Ablaufdatum stimmt daher nicht mit derselben Regel mit Ablaufdatum überein. Die Liste kennzeichnet erfolgreich bearbeitete, fehlgeschlagene und übersprungene Objekte. Stoppen pausiert die Warteschlange nach dem aktuellen Objekt; Weiter setzt sie fort. Der Fortschritt bleibt im Browser erhalten, bis Editor schließen gewählt wird.</p>
+
             <h3>8.5. Verbindungen zu anderen Objekten herstellen</h3>
             <p>Während über die Funktion Verwandtes Objekt hochladen (siehe Kapitel 8 Objekte nachträglich bearbeiten → 8.3.) ein neues verwandtes Objekt erstellt wird, ermöglicht die Funktion Verbindungen das Herstellen einer Beziehung zu einem bereits bestehenden Objekt in PHAIDRA. Damit können inhaltliche, technische oder strukturelle Zusammenhänge nachträglich sichtbar gemacht werden – unabhängig vom Zeitpunkt des Uploads.</p>
             <p><strong>Verfügbare Verbindungstypen</strong></p>

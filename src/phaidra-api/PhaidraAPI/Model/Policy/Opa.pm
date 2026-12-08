@@ -206,6 +206,8 @@ sub _legacy_action_fallback {
     my @capabilities = $can_create ? ('create') : ();
     push @capabilities, 'bulk_metadata_edit'
       if $is_admin || grep {$_ eq 'superuser' || $_ eq 'power_user'} @roles;
+    push @capabilities, 'bulk_access_rights_edit'
+      if $is_admin || grep {$_ eq 'superuser' || $_ eq 'power_user'} @roles;
     $decision->{capabilities} = \@capabilities;
   }
   return $decision;

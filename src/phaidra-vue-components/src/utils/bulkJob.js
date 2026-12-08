@@ -1,4 +1,5 @@
 export const BULK_METADATA_STORAGE_KEY = 'phaidraBulkMetadataJob'
+export const BULK_RIGHTS_STORAGE_KEY = 'phaidraBulkRightsJob'
 
 export function loadBulkJob (storage, key = BULK_METADATA_STORAGE_KEY) {
   const serialized = storage?.getItem(key)

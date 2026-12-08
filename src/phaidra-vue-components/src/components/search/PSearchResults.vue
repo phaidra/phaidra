@@ -25,6 +25,9 @@
             <v-list-item v-if="canBulkEditMetadata" @click="openBulkMetadataEditor">
               <v-list-item-title>{{ $t('Edit metadata...') }}</v-list-item-title>
             </v-list-item>
+            <v-list-item v-if="canBulkEditAccessRights" @click="openBulkRightsEditor">
+              <v-list-item-title>{{ $t('Edit access rights...') }}</v-list-item-title>
+            </v-list-item>
           </v-list>
         </v-menu>
       </v-row>
@@ -128,7 +131,7 @@ import ListDialog from '../select/ListDialog'
 import CollectionDialog from '../select/CollectionDialog'
 import objectMixin from '../../mixins/object'
 import phaidraNavigation from '../../mixins/phaidraNavigation'
-import { BULK_METADATA_STORAGE_KEY, createBulkJobItems, saveBulkJob } from '../../utils/bulkJob.js'
+import { BULK_METADATA_STORAGE_KEY, BULK_RIGHTS_STORAGE_KEY, createBulkJobItems, saveBulkJob } from '../../utils/bulkJob.js'
 
 export default {
   name: 'p-search-results',
@@ -157,6 +160,9 @@ export default {
     },
     canBulkEditMetadata: function () {
       return useRootStore().capabilities.includes('bulk_metadata_edit')
+    },
+    canBulkEditAccessRights: function () {
+      return useRootStore().capabilities.includes('bulk_access_rights_edit')
     }
   },
   data () {
@@ -413,6 +419,13 @@ export default {
         items: createBulkJobItems(this.selection)
       }, BULK_METADATA_STORAGE_KEY)
       this.$router.push(this.localeLocation({ path: '/bulk-metadata' }))
+    },
+    openBulkRightsEditor: function () {
+      saveBulkJob(window.localStorage, {
+        phase: 'configure',
+        items: createBulkJobItems(this.selection)
+      }, BULK_RIGHTS_STORAGE_KEY)
+      this.$router.push(this.localeLocation({ path: '/bulk-rights' }))
     }
   }
 }
