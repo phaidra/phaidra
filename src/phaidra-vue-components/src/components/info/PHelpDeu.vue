@@ -954,6 +954,17 @@
             <p>Nach dem Speichern wird der DOI in den Metadaten des Objekts hinterlegt und automatisch im Bereich Zitierfähige Links angezeigt.</p>
             <p>Weitere Informationen zu DOIs finden Sie in Kapitel 5 Persistente Identifikatoren in PHAIDRA.</p>
 
+            <h4>8.1.1. Metadaten mehrerer Objekte bearbeiten</h4>
+            <p>Power User und Administrator*innen können dieselbe Metadatenänderung sicher auf mehrere Suchergebnisse anwenden. Wählen Sie die Objekte unter Suchen oder Meine Objekte aus, öffnen Sie Auswahl und wählen Sie Metadaten bearbeiten.</p>
+            <ol>
+              <li>Fügen Sie unter Zu entfernende Felder / Werte alle Feldwerte hinzu, die entfernt werden sollen. Ein Wert wird nur bei exakter Übereinstimmung entfernt.</li>
+              <li>Fügen Sie unter Hinzuzufügende Felder / Werte alle neuen Feldwerte hinzu. Bereits vorhandene gleiche Werte werden nicht dupliziert.</li>
+              <li>Um einen Wert zu ersetzen, fügen Sie dasselbe Feld in beiden Formularen hinzu und tragen Sie dort den alten bzw. neuen Wert ein. Der neue Wert wird nur hinzugefügt, wenn der alte Wert vorhanden ist.</li>
+              <li>Klicken Sie auf Weiter, prüfen Sie die Liste der berechtigten Objekte und klicken Sie auf Starten. Benutzer*innen ohne Administratorrolle können nur eigene ausgewählte Objekte bearbeiten.</li>
+            </ol>
+            <p>Die Liste zeigt erfolgreich bearbeitete, fehlgeschlagene und übersprungene Objekte. Stoppen pausiert die Warteschlange nach dem aktuellen Objekt; Weiter setzt sie fort. Der Fortschritt bleibt im Browser erhalten, bis Editor schließen gewählt wird. Titel, alternative Identifikatoren, Ressourcentypen und technische Felder stehen für die Massenbearbeitung nicht zur Verfügung. Außer für Administrator*innen kann eine Lizenz nur geändert werden, wenn aktuell Alle Rechte vorbehalten ausgewählt ist.</p>
+            <p><strong>Strukturierte Metadatenfelder</strong><br />Bei Feldern, die aus mehreren verschachtelten Werten bestehen, muss die vollständige Struktur übereinstimmen. Die Reihenfolge von Objektschlüsseln und Listeneinträgen hat keinen Einfluss auf den Vergleich; aufgelöste Anzeigebezeichnungen werden ignoriert. Eine teilweise Übereinstimmung einzelner Unterfelder wird nicht unterstützt. Wird zum Beispiel nur der Titel eines Werts im Feld Ist enthalten in angegeben, stimmt dieser nicht mit einem vorhandenen Wert überein, der zusätzlich Verlag, Reihe, Rollen oder Identifikatoren enthält. Zum Entfernen oder Ersetzen muss der vollständige strukturierte Wert eingegeben werden. Dieser vorsichtige Vergleich verhindert, dass umfangreichere Metadaten versehentlich entfernt werden.</p>
+
             <h3>8.2. Objekt zu einer Collection hinzufügen</h3>
             <p>Digitale Objekte können einer oder mehreren Collections zugeordnet werden. Dies kann ebenfalls über den Bearbeitungsbereich eines Objekts geschehen. Da Collections eine zentrale Strukturierungsfunktion in PHAIDRA einnehmen, werden die Details zur Arbeit mit Collections ausführlich in Kapitel 9 Collections behandelt.</p>
             <p>Im Folgenden wird kurz beschrieben, wie Sie ein Objekt aus der Detailansicht heraus einer Collection hinzufügen können.</p>
@@ -1006,6 +1017,16 @@
               <li>Bearbeitung(en) vornehmen.</li>
               <li>Klick auf Speichern → Die Änderungen werden unmittelbar aktiv.</li>
             </ol>
+
+            <h4>8.4.1. Zugangsberechtigungen mehrerer Objekte bearbeiten</h4>
+            <p>Power User und Administrator*innen können Zugangsbeschränkungen sicher auf mehrere Suchergebnisse anwenden. Wählen Sie die Objekte unter Suchen oder Meine Objekte aus, öffnen Sie Auswahl und wählen Sie Zugangsberechtigungen bearbeiten.</p>
+            <ol>
+              <li>Definieren Sie unter Zu entfernende Zugangsbeschränkungen die exakt zu entfernenden Regeln.</li>
+              <li>Definieren Sie unter Hinzuzufügende Zugangsbeschränkungen die neuen Regeln. Bereits vorhandene gleiche Regeln werden nicht dupliziert.</li>
+              <li>Um eine Regel zu ersetzen oder ihr Ablaufdatum zu ändern, fügen Sie denselben Regeltyp in beiden Formularen hinzu und tragen Sie dort die alte bzw. neue Regel ein. Die neue Regel wird nur hinzugefügt, wenn die alte Regel vorhanden ist.</li>
+              <li>Klicken Sie auf Weiter, prüfen Sie die Liste der berechtigten Objekte und klicken Sie auf Starten. Benutzer*innen ohne Administratorrolle können nur eigene ausgewählte Objekte bearbeiten. Collections werden ausgeschlossen, weil ihre Metadaten nicht zugangsbeschränkt werden können.</li>
+            </ol>
+            <p>Eine Regel stimmt nur überein, wenn Regeltyp, Wert und Ablaufdatum gleich sind. Eine Regel ohne Ablaufdatum stimmt daher nicht mit derselben Regel mit Ablaufdatum überein. Die Liste kennzeichnet erfolgreich bearbeitete, fehlgeschlagene und übersprungene Objekte. Stoppen pausiert die Warteschlange nach dem aktuellen Objekt; Weiter setzt sie fort. Der Fortschritt bleibt im Browser erhalten, bis Editor schließen gewählt wird.</p>
 
             <h3>8.5. Verbindungen zu anderen Objekten herstellen</h3>
             <p>Während über die Funktion Verwandtes Objekt hochladen (siehe Kapitel 8 Objekte nachträglich bearbeiten → 8.3.) ein neues verwandtes Objekt erstellt wird, ermöglicht die Funktion Verbindungen das Herstellen einer Beziehung zu einem bereits bestehenden Objekt in PHAIDRA. Damit können inhaltliche, technische oder strukturelle Zusammenhänge nachträglich sichtbar gemacht werden – unabhängig vom Zeitpunkt des Uploads.</p>

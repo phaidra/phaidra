@@ -44,7 +44,7 @@
             </v-card>
           </v-col>
         </v-row>
-        <v-row>
+        <v-row v-if="showOwner">
           <v-col cols="12">
             <v-card variant="outlined">
               <v-card-title class="text-title-large font-weight-light text-white">{{ $t('Restrict access rights to the owner of the object') }}</v-card-title>
@@ -314,6 +314,10 @@ export default {
     showEduPersonAffiliation: {
       type: Boolean,
       default: false
+    },
+    showOwner: {
+      type: Boolean,
+      default: true
     }
   },
   computed: {
@@ -763,12 +767,12 @@ export default {
     }
   },
   mounted: async function () {
-    await this.loadDoc()
+    if (this.pid) await this.loadDoc()
     this.$nextTick(async function () {
       if (!this.vocabularies['orgunits'].loaded) {
         useVocabularyStore().loadOrgUnits(this.$i18n.locale)
       }
-      this.loadGroups()
+      if (this.showGroups) this.loadGroups()
       this.rightsjson = this.rights
       this.rightsJsonToRightsArray()
     })

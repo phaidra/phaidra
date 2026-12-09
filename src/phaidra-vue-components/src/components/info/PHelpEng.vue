@@ -952,6 +952,17 @@
             <p>After saving, the DOI is stored in the object’s metadata and automatically displayed in the Other links and identifiers section.</p>
             <p>Further information on DOIs can be found in Chapter 5, Persistent Identifiers in PHAIDRA.</p>
 
+            <h4>8.1.1. Editing metadata for multiple objects</h4>
+            <p>Power users and administrators can safely apply the same metadata change to several search results. Select the objects in Search or My Objects, open Selected results and choose Edit metadata.</p>
+            <ol>
+              <li>Under Fields / values to remove, add every field value that should be removed. A value is removed only when it matches exactly.</li>
+              <li>Under Fields / values to add, add every new field value. Existing equal values are not duplicated.</li>
+              <li>To replace a value, add the same field to both forms and enter the old and new value respectively. The new value is added only if the old value exists.</li>
+              <li>Click Continue, review the list of eligible objects, and click Start. Non-administrators can edit only their own selected objects.</li>
+            </ol>
+            <p>The list shows successful, failed and skipped objects. Stop pauses the queue after the current object; Continue resumes it. Progress is retained in the browser until Close editor is selected. Titles, alternative identifiers, resource types and technical fields are not available for bulk editing. Except for administrators, a license can be changed only when the current license is All rights reserved.</p>
+            <p><strong>Structured metadata fields</strong><br />For fields composed of several nested values, the complete structure must match. Object-key and list order do not affect the comparison, and resolved display labels are ignored. Partial matching of individual subfields is not supported. For example, entering only the title of an Is contained in value does not match an existing value that also contains a publisher, series, roles or identifiers. To remove or replace it, enter the complete structured value. This conservative comparison prevents richer metadata from being removed accidentally.</p>
+
             <h3>8.2. Adding an object to a collection</h3>
             <p>Digital objects can be assigned to one or more collections. This can also be done via an object’s editing area. As collections play a central structuring role in PHAIDRA, details on working with collections are covered in detail in Chapter 9: Collections.</p>
             <p>The following section briefly describes how to add an object to a collection from the detailed view.</p>
@@ -1004,6 +1015,16 @@
               <li>Make the necessary changes.</li>
               <li>Click Save → The changes take effect immediately.</li>
             </ol>
+
+            <h4>8.4.1. Editing access rights for multiple objects</h4>
+            <p>Power users and administrators can safely apply access restrictions to multiple search results. Select the objects in Search or My Objects, open Selected results and choose Edit access rights.</p>
+            <ol>
+              <li>Under Access restrictions to remove, define the exact rules to remove.</li>
+              <li>Under Access restrictions to add, define the rules to add. Equal existing rules are not duplicated.</li>
+              <li>To replace a rule, including changing its expiration date, add the same rule type to both forms and enter the old and new rule respectively. The new rule is added only when the old rule exists.</li>
+              <li>Click Continue, review the eligible objects, and click Start. Non-administrators can edit only their own selected objects. Collections are excluded because their metadata cannot be access-restricted.</li>
+            </ol>
+            <p>A rule matches only when its type, value and expiration date are equal. A rule without an expiration date therefore does not match the same rule with an expiration date. The list marks successful, failed and skipped objects. Stop pauses the queue after the current object; Continue resumes it. Progress is retained in the browser until Close editor is selected.</p>
 
             <h3>8.5. Establishing links to other objects</h3>
             <p>Whilst the Upload Related Object function (see Chapter 8 Editing objects retrospectively → 8.3.) is used to create a new related object, the Connections function can be used to establish a relationship with an existing object in PHAIDRA. This allows to create content-related, technical or structural connections retrospectively – regardless of when the object was uploaded.</p>

@@ -1201,6 +1201,10 @@ export default {
       type: Boolean,
       default: true
     },
+    excludedFieldIds: {
+      type: Array,
+      default: () => []
+    },
     debug: {
       type: Boolean,
       default: false
@@ -1313,10 +1317,13 @@ export default {
       return this.getSubmitType(resourcetype)
     },
     filteredMetadatafields () {
+      const selectableFields = useVocabularyStore().fields
+        .filter(f => this.enableLicenseAdd || f.id !== "license")
+        .filter(f => !this.excludedFieldIds.includes(f.id))
       if (this.searchfieldsinput) {
-        return useVocabularyStore().fields.filter(f => this.enableLicenseAdd || f.id !== "license").filter(f => (this.$t(f.fieldname).toLowerCase().includes(this.searchfieldsinput.toLowerCase()) || (this.$t(f.definition).toLowerCase().includes(this.searchfieldsinput.toLowerCase()))))
+        return selectableFields.filter(f => (this.$t(f.fieldname).toLowerCase().includes(this.searchfieldsinput.toLowerCase()) || (this.$t(f.definition).toLowerCase().includes(this.searchfieldsinput.toLowerCase()))))
       } else {
-        return useVocabularyStore().fields.filter(f => this.enableLicenseAdd || f.id !== "license")
+        return selectableFields
       }
     },
     instanceconfig: function () {
