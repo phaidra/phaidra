@@ -343,7 +343,8 @@ export default {
           this.selection.push({
             pid: doc.pid,
             title: t,
-            owner: doc.owner
+            owner: doc.owner,
+            cmodel: doc.cmodel
           })
         }
       } else {
@@ -373,7 +374,8 @@ export default {
           this.selection.push({
             pid: d.pid,
             title: t,
-            owner: d.owner
+            owner: d.owner,
+            cmodel: d.cmodel
           })
         }
       }
@@ -403,7 +405,7 @@ export default {
               }
             }
             if (add) {
-              let nd = { pid: d.pid, title: '', owner: d.owner }
+              let nd = { pid: d.pid, title: '', owner: d.owner, cmodel: d.cmodel }
               if (d.dc_title) {
                 nd.title = d.dc_title[0]
               }

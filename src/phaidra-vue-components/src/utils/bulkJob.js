@@ -20,6 +20,7 @@ export function createBulkJobItems (objects) {
     pid: object.pid,
     title: object.title || '',
     owner: object.owner || '',
+    cmodel: object.cmodel || '',
     status: 'pending',
     message: ''
   }))

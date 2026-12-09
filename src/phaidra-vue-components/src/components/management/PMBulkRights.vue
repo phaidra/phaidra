@@ -123,16 +123,7 @@ export default {
         hasStarted: this.hasStarted
       }, BULK_RIGHTS_STORAGE_KEY)
     },
-    async objectContext (item) {
-      const response = await this.$axios.get(`/object/${item.pid}/info`, {
-        headers: { 'X-XSRF-TOKEN': useRootStore().user.token }
-      })
-      return {
-        owner: item.owner || response.data.info?.owner?.username || '',
-        cmodel: item.cmodel || response.data.info?.cmodel || ''
-      }
-    },
-    async prepareQueue () {
+    prepareQueue () {
       this.configurationError = ''
       if (!Object.keys(this.removeRights).length && !Object.keys(this.addRights).length) {
         this.configurationError = this.$t('Add at least one access restriction.')
@@ -140,19 +131,10 @@ export default {
       }
       const saved = loadBulkJob(window.localStorage, BULK_RIGHTS_STORAGE_KEY) || {}
       const selected = saved.items || []
-      const eligible = []
-      for (const item of selected) {
-        try {
-          const context = await this.objectContext(item)
-          const ownsObject = context.owner === useRootStore().user.username
-          const supportsRights = context.cmodel !== 'Collection'
-          if ((this.canEditForeignObjects || ownsObject) && supportsRights) {
-            eligible.push({ ...item, ...context })
-          }
-        } catch (error) {
-          console.error(`Could not determine access-rights eligibility for ${item.pid}`, error)
-        }
-      }
+      const eligible = selected.filter(item => {
+        const ownsObject = item.owner === useRootStore().user.username
+        return (this.canEditForeignObjects || ownsObject) && item.cmodel !== 'Collection'
+      })
       this.filteredCount = selected.length - eligible.length
       this.items = createBulkJobItems(eligible)
       this.phase = 'queue'
