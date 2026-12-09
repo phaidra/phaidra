@@ -114,6 +114,7 @@ export default {
         'noValidation',
         'defaultValidation',
         'validationWithoutKeywords',
+        'validationWithoutKeywordsAndDescription',
         'validationWithOefos',
         'validationWithOefosAndAssoc',
         'validationThesis',

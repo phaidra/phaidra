@@ -946,6 +946,12 @@ export const formvalidation = {
       return !this.validationError
     },
     validationWithoutKeywords(targetpid) {
+      return this.validateWithoutKeywords(targetpid, true)
+    },
+    validationWithoutKeywordsAndDescription(targetpid) {
+      return this.validateWithoutKeywords(targetpid, false)
+    },
+    validateWithoutKeywords(targetpid, requireDescription) {
       this.validationError = false
       this.fieldsMissing = []
       this.mandatoryFieldsFound = {
@@ -965,6 +971,10 @@ export const formvalidation = {
         'Role (Contribution)': false,
         'License': false,
         'File': false
+      }
+      if (!requireDescription) {
+        delete this.mandatoryFieldsFound.Description
+        delete this.mandatoryFieldsValidated.Description
       }
       let resourceType = null
       for (const s of this.form.sections) {
@@ -1035,7 +1045,7 @@ export const formvalidation = {
               this.mandatoryFieldsValidated['Title'] = true
             }
           }
-          if ((f.predicate === 'bf:note') && ((f.type === 'bf:Note') || (f.type === 'bf:Summary'))) {
+          if (requireDescription && (f.predicate === 'bf:note') && ((f.type === 'bf:Note') || (f.type === 'bf:Summary'))) {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']') 
             this.mandatoryFieldsFound['Description'] = true
             if (f.value?.length > 0) {
