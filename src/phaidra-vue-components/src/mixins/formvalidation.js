@@ -2,6 +2,18 @@ import { allowedMimetypes } from '../utils/mimetypes'
 import { isNonBlankString } from '../utils/stringValidation'
 import { vuetifyGoTo } from '../utils/vuetifyGoToCompat'
 import { resolveKeywordMaxLength } from '../utils/keywordMaxLength'
+import fields from '../utils/fields'
+
+const TITLE_FIELD_NAME = fields.getFieldName('title')
+const DESCRIPTION_FIELD_NAME = fields.getFieldName('description')
+const ROLE_FIELD_NAME = fields.getFieldName('role')
+const KEYWORDS_FIELD_NAME = fields.getFieldName('keyword')
+const LICENSE_FIELD_NAME = fields.getFieldName('license')
+const RESOURCE_TYPE_FIELD_NAME = fields.getFieldName('resource-type')
+const OBJECT_TYPE_FIELD_NAME = fields.getFieldName('object-type')
+const ASSOCIATION_FIELD_NAME = fields.getFieldName('association')
+const OEFOS_FIELD_NAME = fields.getFieldName('oefos-subject')
+const FILE_FIELD_NAME = fields.getFieldName('file')
 
 export const formvalidation = {
   data() {
@@ -35,7 +47,7 @@ export const formvalidation = {
     },
     checkEntityField(f, { onAuthor, onAdvisor } = {}) {
       console.log('checking p[' + f.predicate + '] c[' + f.component + '] r[' + f.role + '] fn[' + f.firstname + '] ln[' + f.lastname + '] n[' + f.name + '] org[' + f.organization + '] orgtext[' + f.organizationText + ']')
-      this.mandatoryFieldsFound['Role (Contribution)'] = true
+      this.mandatoryFieldsFound[ROLE_FIELD_NAME] = true
       let hasEntityContent = false
       if (f.type === 'schema:Person') {
         hasEntityContent = isNonBlankString(f.firstname) ||
@@ -51,7 +63,7 @@ export const formvalidation = {
       if (!isNonBlankString(f.role) || !hasEntityContent) {
         return
       }
-      this.mandatoryFieldsValidated['Role (Contribution)'] = true
+      this.mandatoryFieldsValidated[ROLE_FIELD_NAME] = true
       if (f.type === 'schema:Person') {
         if (f.role === 'role:aut' && onAuthor) {
           onAuthor()
@@ -338,28 +350,28 @@ export const formvalidation = {
     validationWithOefosAndAssoc(targetpid) {
       this.validationError = false
       this.mandatoryFieldsFound = {
-        'Title': false,
-        'Description': false,
-        'Keyword': false,
-        'Role (Contribution)': false,
-        'License': false,
-        'Resource type': false,
-        'Object type': false,
-        'Association': false,
-        'OEFOS Classification': false,
-        'File': false
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [KEYWORDS_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
+        [LICENSE_FIELD_NAME]: false,
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [ASSOCIATION_FIELD_NAME]: false,
+        [OEFOS_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       this.mandatoryFieldsValidated = {
-        'Resource type': false,
-        'Object type': false,
-        'Title': false,
-        'Description': false,
-        'Keyword': false,
-        'Role (Contribution)': false,
-        'License': false,
-        'Association': false,
-        'OEFOS Classification': false,
-        'File': false
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [KEYWORDS_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
+        [LICENSE_FIELD_NAME]: false,
+        [ASSOCIATION_FIELD_NAME]: false,
+        [OEFOS_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       let resourceType = null
       let hasReadonlyOefos = false
@@ -384,39 +396,39 @@ export const formvalidation = {
       switch (resourceType) {
         case 'https://pid.phaidra.org/vocabulary/8MY0-BQDQ':
           // container
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/GXS7-ENXJ':
           // collection
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsFound['Object type'] = true
-          this.mandatoryFieldsFound['OEFOS Classification'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
-          this.mandatoryFieldsValidated['Object type'] = true
-          this.mandatoryFieldsValidated['OEFOS Classification'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[OEFOS_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[OEFOS_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/T8GH-F4V8':
           // link/resource - uses resourcelink instead of file
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsValidated['File'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
           break
       }
       if (targetpid) {
-        this.mandatoryFieldsFound['File'] = true
-        this.mandatoryFieldsValidated['File'] = true
+        this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+        this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
       }
 
       // Check for resourcelink section (for Link resource type)
       for (const s of this.form.sections) {
         if (s.type === 'resourcelink') {
-          this.mandatoryFieldsFound['File'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
           if (s.resourcelink && s.resourcelink.length > 0) {
-            this.mandatoryFieldsValidated['File'] = true
+            this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
           }
         }
       }
@@ -426,39 +438,39 @@ export const formvalidation = {
         for (const f of s.fields) {
           console.log('checking p[' + f.predicate + '] c[' + f.component + ']') 
           if (f.predicate === 'dcterms:type') {
-            this.mandatoryFieldsFound['Resource type'] = true
+            this.mandatoryFieldsFound[RESOURCE_TYPE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Resource type'] = true
+              this.mandatoryFieldsValidated[RESOURCE_TYPE_FIELD_NAME] = true
             }
           }
           if (f.predicate === 'edm:hasType') {
-            this.mandatoryFieldsFound['Object type'] = true
+            this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
             if (Object.prototype.hasOwnProperty.call(f, 'selectedTerms')) {
               if (f.selectedTerms.length > 0) {
-                this.mandatoryFieldsValidated['Object type'] = true
+                this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
               }
             } 
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Object type'] = true
+              this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-title') {
-            this.mandatoryFieldsFound['Title'] = true
+            this.mandatoryFieldsFound[TITLE_FIELD_NAME] = true
             f.titleErrorMessages = []
             if (f.title.length > 0) {
-              this.mandatoryFieldsValidated['Title'] = true
+              this.mandatoryFieldsValidated[TITLE_FIELD_NAME] = true
             }
           }
           if ((f.predicate === 'bf:note') && ((f.type === 'bf:Note') || (f.type === 'bf:Summary'))) {
-            this.mandatoryFieldsFound['Description'] = true
+            this.mandatoryFieldsFound[DESCRIPTION_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Description'] = true
+              this.mandatoryFieldsValidated[DESCRIPTION_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-keyword') {
-            this.mandatoryFieldsFound['Keyword'] = true
+            this.mandatoryFieldsFound[KEYWORDS_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Keyword'] = true
+              this.mandatoryFieldsValidated[KEYWORDS_FIELD_NAME] = true
             }
             this.validateKeywordField(f)
           }
@@ -467,28 +479,28 @@ export const formvalidation = {
           }
           if (f.component === 'p-select') {
             if (f.predicate === 'edm:rights') {
-              this.mandatoryFieldsFound['License'] = true
+              this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
               if (f.value?.length > 0) {
-                this.mandatoryFieldsValidated['License'] = true
+                this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
               }
             }
           }
           if (resourceType !== 'https://pid.phaidra.org/vocabulary/GXS7-ENXJ') {
             if (f.component === 'p-subject-oefos') {
-              this.mandatoryFieldsFound['OEFOS Classification'] = true
+              this.mandatoryFieldsFound[OEFOS_FIELD_NAME] = true
               if (hasReadonlyOefos) {
-                this.mandatoryFieldsValidated['OEFOS Classification'] = true
+                this.mandatoryFieldsValidated[OEFOS_FIELD_NAME] = true
               } else {
                 if (f.value?.length > 0) {
-                  this.mandatoryFieldsValidated['OEFOS Classification'] = true
+                  this.mandatoryFieldsValidated[OEFOS_FIELD_NAME] = true
                 }
               }
             }
           }
           if (f.component === 'p-association') {
-            this.mandatoryFieldsFound['Association'] = true
+            this.mandatoryFieldsFound[ASSOCIATION_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Association'] = true
+              this.mandatoryFieldsValidated[ASSOCIATION_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-file') {
@@ -498,9 +510,9 @@ export const formvalidation = {
             f.fileErrorMessages = []
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] mimetype[' + f.mimetype + '] file[' + f.file + ']')
             console.log(f.file)
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.file) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
             if (this.allowedMimetypes[resourceType]) {
               if (!this.allowedMimetypes[resourceType].includes(f.mimetype)) {
@@ -510,14 +522,14 @@ export const formvalidation = {
                 this.validationError = true
               }
             } else {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
           if ((f.component === 'p-filename-readonly') || f.component === 'p-filename') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']')
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
         }
@@ -548,26 +560,26 @@ export const formvalidation = {
     validationWithOefos(targetpid) {
       this.validationError = false
       this.mandatoryFieldsFound = {
-        'Title': false,
-        'Description': false,
-        'Keyword': false,
-        'Role (Contribution)': false,
-        'License': false,
-        'Resource type': false,
-        'Object type': false,
-        'OEFOS Classification': false,
-        'File': false
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [KEYWORDS_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
+        [LICENSE_FIELD_NAME]: false,
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [OEFOS_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       this.mandatoryFieldsValidated = {
-        'Resource type': false,
-        'Object type': false,
-        'Title': false,
-        'Description': false,
-        'Keyword': false,
-        'Role (Contribution)': false,
-        'License': false,
-        'OEFOS Classification': false,
-        'File': false
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [KEYWORDS_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
+        [LICENSE_FIELD_NAME]: false,
+        [OEFOS_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       let resourceType = null
       let hasReadonlyOefos = false
@@ -592,39 +604,39 @@ export const formvalidation = {
       switch (resourceType) {
         case 'https://pid.phaidra.org/vocabulary/8MY0-BQDQ':
           // container
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/GXS7-ENXJ':
           // collection
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsFound['Object type'] = true
-          this.mandatoryFieldsFound['OEFOS Classification'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
-          this.mandatoryFieldsValidated['Object type'] = true
-          this.mandatoryFieldsValidated['OEFOS Classification'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[OEFOS_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[OEFOS_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/T8GH-F4V8':
           // link/resource - uses resourcelink instead of file
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsValidated['File'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
           break
       }
       if (targetpid) {
-        this.mandatoryFieldsFound['File'] = true
-        this.mandatoryFieldsValidated['File'] = true
+        this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+        this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
       }
 
       // Check for resourcelink section (for Link resource type)
       for (const s of this.form.sections) {
         if (s.type === 'resourcelink') {
-          this.mandatoryFieldsFound['File'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
           if (s.resourcelink && s.resourcelink.length > 0) {
-            this.mandatoryFieldsValidated['File'] = true
+            this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
           }
         }
       }
@@ -634,39 +646,39 @@ export const formvalidation = {
         for (const f of s.fields) {
           console.log('checking p[' + f.predicate + '] c[' + f.component + ']') 
           if (f.predicate === 'dcterms:type') {
-            this.mandatoryFieldsFound['Resource type'] = true
+            this.mandatoryFieldsFound[RESOURCE_TYPE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Resource type'] = true
+              this.mandatoryFieldsValidated[RESOURCE_TYPE_FIELD_NAME] = true
             }
           }
           if (f.predicate === 'edm:hasType') {
-            this.mandatoryFieldsFound['Object type'] = true
+            this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
             if (Object.prototype.hasOwnProperty.call(f, 'selectedTerms')) {
               if (f.selectedTerms.length > 0) {
-                this.mandatoryFieldsValidated['Object type'] = true
+                this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
               }
             } 
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Object type'] = true
+              this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-title') {
-            this.mandatoryFieldsFound['Title'] = true
+            this.mandatoryFieldsFound[TITLE_FIELD_NAME] = true
             f.titleErrorMessages = []
             if (f.title.length > 0) {
-              this.mandatoryFieldsValidated['Title'] = true
+              this.mandatoryFieldsValidated[TITLE_FIELD_NAME] = true
             }
           }
           if ((f.predicate === 'bf:note') && ((f.type === 'bf:Note') || (f.type === 'bf:Summary'))) {
-            this.mandatoryFieldsFound['Description'] = true
+            this.mandatoryFieldsFound[DESCRIPTION_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Description'] = true
+              this.mandatoryFieldsValidated[DESCRIPTION_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-keyword') {
-            this.mandatoryFieldsFound['Keyword'] = true
+            this.mandatoryFieldsFound[KEYWORDS_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Keyword'] = true
+              this.mandatoryFieldsValidated[KEYWORDS_FIELD_NAME] = true
             }
             this.validateKeywordField(f)
           }
@@ -675,20 +687,20 @@ export const formvalidation = {
           }
           if (f.component === 'p-select') {
             if (f.predicate === 'edm:rights') {
-              this.mandatoryFieldsFound['License'] = true
+              this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
               if (f.value?.length > 0) {
-                this.mandatoryFieldsValidated['License'] = true
+                this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
               }
             }
           }
           if (resourceType !== 'https://pid.phaidra.org/vocabulary/GXS7-ENXJ') {
             if (f.component === 'p-subject-oefos') {
-              this.mandatoryFieldsFound['OEFOS Classification'] = true
+              this.mandatoryFieldsFound[OEFOS_FIELD_NAME] = true
               if (hasReadonlyOefos) {
-                this.mandatoryFieldsValidated['OEFOS Classification'] = true
+                this.mandatoryFieldsValidated[OEFOS_FIELD_NAME] = true
               } else {
                 if (f.value?.length > 0) {
-                  this.mandatoryFieldsValidated['OEFOS Classification'] = true
+                  this.mandatoryFieldsValidated[OEFOS_FIELD_NAME] = true
                 }
               }
             }
@@ -700,9 +712,9 @@ export const formvalidation = {
             f.fileErrorMessages = []
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] mimetype[' + f.mimetype + '] file[' + f.file + ']')
             console.log(f.file)
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.file) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
             if (this.allowedMimetypes[resourceType]) {
               if (!this.allowedMimetypes[resourceType].includes(f.mimetype)) {
@@ -712,14 +724,14 @@ export const formvalidation = {
                 this.validationError = true
               }
             } else {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
           if ((f.component === 'p-filename-readonly') || f.component === 'p-filename') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']')
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
         }
@@ -769,24 +781,24 @@ export const formvalidation = {
       this.validationError = false
       this.fieldsMissing = []
       this.mandatoryFieldsFound = {
-        'Title': false,
-        'Description': false,
-        'Role (Contribution)': false,
-        'License': false,
-        'Resource type': false,
-        'Object type': false,
-        'File': false
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
+        [LICENSE_FIELD_NAME]: false,
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       this.mandatoryFieldsValidated = {
-        'Resource type': false,
-        'Object type': false,
-        'Title': false,
-        'Description': false,
-        'Role (Contribution)': false,
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
         'Author': false,
         'Advisor': false,
-        'License': false,
-        'File': false
+        [LICENSE_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       let resourceType = null
       for (const s of this.form.sections) {
@@ -801,65 +813,65 @@ export const formvalidation = {
       switch (resourceType) {
         case 'https://pid.phaidra.org/vocabulary/8MY0-BQDQ':
           // container
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/GXS7-ENXJ':
           // collection
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsFound['Object type'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
-          this.mandatoryFieldsValidated['Object type'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/T8GH-F4V8':
           // resource
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsValidated['File'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
           break
       }
       if (targetpid) {
-        this.mandatoryFieldsFound['File'] = true
-        this.mandatoryFieldsValidated['File'] = true
+        this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+        this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
       }
 
       for (const s of this.form.sections) {
         for (const f of s.fields) {
           if (f.predicate === 'dcterms:type') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']') 
-            this.mandatoryFieldsFound['Resource type'] = true
+            this.mandatoryFieldsFound[RESOURCE_TYPE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Resource type'] = true
+              this.mandatoryFieldsValidated[RESOURCE_TYPE_FIELD_NAME] = true
             }
           }
           if (f.predicate === 'edm:hasType') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + '] selterms[' + f.selectedTerms?.length + ']') 
-            this.mandatoryFieldsFound['Object type'] = true
+            this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
             if (Object.prototype.hasOwnProperty.call(f, 'selectedTerms')) {
               if (f.selectedTerms.length > 0) {
-                this.mandatoryFieldsValidated['Object type'] = true
+                this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
               }
             } 
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Object type'] = true
+              this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-title') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] title[' + f.title + ']') 
-            this.mandatoryFieldsFound['Title'] = true
+            this.mandatoryFieldsFound[TITLE_FIELD_NAME] = true
             f.titleErrorMessages = []
             if (f.title.length > 0) {
-              this.mandatoryFieldsValidated['Title'] = true
+              this.mandatoryFieldsValidated[TITLE_FIELD_NAME] = true
             }
           }
           if ((f.predicate === 'bf:note') && ((f.type === 'bf:Note') || (f.type === 'bf:Summary'))) {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']') 
-            this.mandatoryFieldsFound['Description'] = true
+            this.mandatoryFieldsFound[DESCRIPTION_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Description'] = true
+              this.mandatoryFieldsValidated[DESCRIPTION_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-keyword') {
@@ -880,9 +892,9 @@ export const formvalidation = {
           if (f.component === 'p-select') {
             if (f.predicate === 'edm:rights') {
               console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']')
-              this.mandatoryFieldsFound['License'] = true
+              this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
               if (f.value?.length > 0) {
-                this.mandatoryFieldsValidated['License'] = true
+                this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
               }
             }
           }
@@ -893,9 +905,9 @@ export const formvalidation = {
             f.fileErrorMessages = []
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] mimetype[' + f.mimetype + '] file[' + f.file + ']')
             console.log(f.file)
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.file) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
             if (this.allowedMimetypes[resourceType]) {
               if (!this.allowedMimetypes[resourceType].includes(f.mimetype)) {
@@ -905,14 +917,14 @@ export const formvalidation = {
                 this.validationError = true
               }
             } else {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
           if ((f.component === 'p-filename-readonly') || f.component === 'p-filename') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']')
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
         }
@@ -955,22 +967,22 @@ export const formvalidation = {
       this.validationError = false
       this.fieldsMissing = []
       this.mandatoryFieldsFound = {
-        'Title': false,
-        'Description': false,
-        'Role (Contribution)': false,
-        'License': false,
-        'Resource type': false,
-        'Object type': false,
-        'File': false
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
+        [LICENSE_FIELD_NAME]: false,
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       this.mandatoryFieldsValidated = {
-        'Resource type': false,
-        'Object type': false,
-        'Title': false,
-        'Description': false,
-        'Role (Contribution)': false,
-        'License': false,
-        'File': false
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
+        [LICENSE_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       if (!requireDescription) {
         delete this.mandatoryFieldsFound.Description
@@ -989,67 +1001,67 @@ export const formvalidation = {
       switch (resourceType) {
         case 'https://pid.phaidra.org/vocabulary/8MY0-BQDQ':
           // container
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsFound['Keyword'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
-          this.mandatoryFieldsValidated['Keyword'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[KEYWORDS_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[KEYWORDS_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/GXS7-ENXJ':
           // collection
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsFound['Object type'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
-          this.mandatoryFieldsValidated['Object type'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/T8GH-F4V8':
           // resource
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsValidated['File'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
           break
       }
       if (targetpid) {
-        this.mandatoryFieldsFound['File'] = true
-        this.mandatoryFieldsValidated['File'] = true
+        this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+        this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
       }
 
       for (const s of this.form.sections) {
         for (const f of s.fields) {
           if (f.predicate === 'dcterms:type') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']') 
-            this.mandatoryFieldsFound['Resource type'] = true
+            this.mandatoryFieldsFound[RESOURCE_TYPE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Resource type'] = true
+              this.mandatoryFieldsValidated[RESOURCE_TYPE_FIELD_NAME] = true
             }
           }
           if (f.predicate === 'edm:hasType') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + '] selterms[' + f.selectedTerms?.length + ']') 
-            this.mandatoryFieldsFound['Object type'] = true
+            this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
             if (Object.prototype.hasOwnProperty.call(f, 'selectedTerms')) {
               if (f.selectedTerms.length > 0) {
-                this.mandatoryFieldsValidated['Object type'] = true
+                this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
               }
             } 
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Object type'] = true
+              this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-title') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] title[' + f.title + ']') 
-            this.mandatoryFieldsFound['Title'] = true
+            this.mandatoryFieldsFound[TITLE_FIELD_NAME] = true
             f.titleErrorMessages = []
             if (f.title.length > 0) {
-              this.mandatoryFieldsValidated['Title'] = true
+              this.mandatoryFieldsValidated[TITLE_FIELD_NAME] = true
             }
           }
           if (requireDescription && (f.predicate === 'bf:note') && ((f.type === 'bf:Note') || (f.type === 'bf:Summary'))) {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']') 
-            this.mandatoryFieldsFound['Description'] = true
+            this.mandatoryFieldsFound[DESCRIPTION_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Description'] = true
+              this.mandatoryFieldsValidated[DESCRIPTION_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-keyword') {
@@ -1061,9 +1073,9 @@ export const formvalidation = {
           if (f.component === 'p-select') {
             if (f.predicate === 'edm:rights') {
               console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']')
-              this.mandatoryFieldsFound['License'] = true
+              this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
               if (f.value?.length > 0) {
-                this.mandatoryFieldsValidated['License'] = true
+                this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
               }
             }
           }
@@ -1074,9 +1086,9 @@ export const formvalidation = {
             f.fileErrorMessages = []
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] mimetype[' + f.mimetype + '] file[' + f.file + ']')
             console.log(f.file)
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.file) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
             if (this.allowedMimetypes[resourceType]) {
               if (!this.allowedMimetypes[resourceType].includes(f.mimetype)) {
@@ -1086,14 +1098,14 @@ export const formvalidation = {
                 this.validationError = true
               }
             } else {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
           if ((f.component === 'p-filename-readonly') || f.component === 'p-filename') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']')
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
         }
@@ -1125,24 +1137,24 @@ export const formvalidation = {
       this.validationError = false
       this.fieldsMissing = []
       this.mandatoryFieldsFound = {
-        'Title': false,
-        'Description': false,
-        'Keyword': false,
-        'Role (Contribution)': false,
-        'License': false,
-        'Resource type': false,
-        'Object type': false,
-        'File': false
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [KEYWORDS_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
+        [LICENSE_FIELD_NAME]: false,
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       this.mandatoryFieldsValidated = {
-        'Resource type': false,
-        'Object type': false,
-        'Title': false,
-        'Description': false,
-        'Keyword': false,
-        'Role (Contribution)': false,
-        'License': false,
-        'File': false
+        [RESOURCE_TYPE_FIELD_NAME]: false,
+        [OBJECT_TYPE_FIELD_NAME]: false,
+        [TITLE_FIELD_NAME]: false,
+        [DESCRIPTION_FIELD_NAME]: false,
+        [KEYWORDS_FIELD_NAME]: false,
+        [ROLE_FIELD_NAME]: false,
+        [LICENSE_FIELD_NAME]: false,
+        [FILE_FIELD_NAME]: false
       }
       let resourceType = null
       for (const s of this.form.sections) {
@@ -1157,39 +1169,39 @@ export const formvalidation = {
       switch (resourceType) {
         case 'https://pid.phaidra.org/vocabulary/8MY0-BQDQ':
           // container
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/GXS7-ENXJ':
           // collection
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsFound['License'] = true
-          this.mandatoryFieldsFound['Object type'] = true
-          this.mandatoryFieldsValidated['File'] = true
-          this.mandatoryFieldsValidated['License'] = true
-          this.mandatoryFieldsValidated['Object type'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
           break
         case 'https://pid.phaidra.org/vocabulary/T8GH-F4V8':
           // resource
-          this.mandatoryFieldsFound['File'] = true
-          this.mandatoryFieldsValidated['File'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+          this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
           break
       }
       if (targetpid) {
-        this.mandatoryFieldsFound['File'] = true
-        this.mandatoryFieldsValidated['File'] = true
+        this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+        this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
       }
       if (this.deferredUpload) {
-        this.mandatoryFieldsFound['File'] = true
-        this.mandatoryFieldsValidated['File'] = true
+        this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
+        this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
       }
       for (const s of this.form.sections) {
         if (s.type === 'resourcelink') {
-          this.mandatoryFieldsFound['File'] = true
+          this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
           if (s.resourcelink && s.resourcelink.length > 0) {
-            this.mandatoryFieldsValidated['File'] = true
+            this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
           }
         }
       }
@@ -1199,43 +1211,43 @@ export const formvalidation = {
         for (const f of s.fields) {
           if (f.predicate === 'dcterms:type') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']') 
-            this.mandatoryFieldsFound['Resource type'] = true
+            this.mandatoryFieldsFound[RESOURCE_TYPE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Resource type'] = true
+              this.mandatoryFieldsValidated[RESOURCE_TYPE_FIELD_NAME] = true
             }
           }
           if (f.predicate === 'edm:hasType') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + '] selterms[' + f.selectedTerms?.length + ']') 
-            this.mandatoryFieldsFound['Object type'] = true
+            this.mandatoryFieldsFound[OBJECT_TYPE_FIELD_NAME] = true
             if (Object.prototype.hasOwnProperty.call(f, 'selectedTerms')) {
               if (f.selectedTerms.length > 0) {
-                this.mandatoryFieldsValidated['Object type'] = true
+                this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
               }
             } 
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Object type'] = true
+              this.mandatoryFieldsValidated[OBJECT_TYPE_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-title') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] title[' + f.title + ']') 
-            this.mandatoryFieldsFound['Title'] = true
+            this.mandatoryFieldsFound[TITLE_FIELD_NAME] = true
             f.titleErrorMessages = []
             if (f.title.length > 0) {
-              this.mandatoryFieldsValidated['Title'] = true
+              this.mandatoryFieldsValidated[TITLE_FIELD_NAME] = true
             }
           }
           if ((f.predicate === 'bf:note') && ((f.type === 'bf:Note') || (f.type === 'bf:Summary'))) {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']') 
-            this.mandatoryFieldsFound['Description'] = true
+            this.mandatoryFieldsFound[DESCRIPTION_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Description'] = true
+              this.mandatoryFieldsValidated[DESCRIPTION_FIELD_NAME] = true
             }
           }
           if (f.component === 'p-keyword') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']') 
-            this.mandatoryFieldsFound['Keyword'] = true
+            this.mandatoryFieldsFound[KEYWORDS_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['Keyword'] = true
+              this.mandatoryFieldsValidated[KEYWORDS_FIELD_NAME] = true
             }
             this.validateKeywordField(f)
           }
@@ -1245,9 +1257,9 @@ export const formvalidation = {
           if (f.component === 'p-select') {
             if (f.predicate === 'edm:rights') {
               console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']')
-              this.mandatoryFieldsFound['License'] = true
+              this.mandatoryFieldsFound[LICENSE_FIELD_NAME] = true
               if (f.value?.length > 0) {
-                this.mandatoryFieldsValidated['License'] = true
+                this.mandatoryFieldsValidated[LICENSE_FIELD_NAME] = true
               }
             }
           }
@@ -1258,9 +1270,9 @@ export const formvalidation = {
             f.fileErrorMessages = []
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] mimetype[' + f.mimetype + '] file[' + f.file + ']')
             console.log(f.file)
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.file) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
             if (this.allowedMimetypes[resourceType]) {
               if (!this.allowedMimetypes[resourceType].includes(f.mimetype)) {
@@ -1270,14 +1282,14 @@ export const formvalidation = {
                 this.validationError = true
               }
             } else {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
           if ((f.component === 'p-filename-readonly') || f.component === 'p-filename') {
             console.log('checking p[' + f.predicate + '] c[' + f.component + '] v[' + f.value + ']')
-            this.mandatoryFieldsFound['File'] = true
+            this.mandatoryFieldsFound[FILE_FIELD_NAME] = true
             if (f.value?.length > 0) {
-              this.mandatoryFieldsValidated['File'] = true
+              this.mandatoryFieldsValidated[FILE_FIELD_NAME] = true
             }
           }
         }

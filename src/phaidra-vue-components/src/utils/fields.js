@@ -1797,6 +1797,13 @@ export default {
       }
     }
   },
+  getFieldName: function (id) {
+    const field = fields.find(field => field.id === id)
+    if (!field) {
+      throw new Error(`Unknown metadata field: ${id}`)
+    }
+    return field.fieldname
+  },
   getPredicateOrder: function () {
     return predicateOrder
   }
