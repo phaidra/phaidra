@@ -460,6 +460,20 @@
                 </v-row>
                 <v-row>
                   <v-col>
+                    <v-text-field
+                      :label="$t('Search mass-selection limit')"
+                      v-model="parsedPublicConfigData.searchSelectionLimit"
+                      type="number"
+                      min="1"
+                      hide-details
+                    ></v-text-field>
+                  </v-col>
+                  <v-col cols="6" class="mt-4">
+                    {{ $t("Maximum number of search results that can be selected at once. Default is 100.") }}
+                  </v-col>
+                </v-row>
+                <v-row>
+                  <v-col>
                     <v-checkbox
                       :label="$t('Enable Add Annotation')"
                       v-model="parsedPublicConfigData.addannotation"

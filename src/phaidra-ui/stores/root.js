@@ -99,7 +99,8 @@ export const useRootStore = defineStore('root', {
       'phaidra_doi_prefix',
       'hideContainedInPages',
       'extendedContribution',
-      'keywordMaxLength'
+      'keywordMaxLength',
+      'searchSelectionLimit'
     ]
     for (const p of configurable) {
       if (instanceconfig.hasOwnProperty(p)) {

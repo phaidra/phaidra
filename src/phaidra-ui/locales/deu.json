@@ -1555,6 +1555,8 @@
   "Each keyword must be at most {max} characters.": "Jedes Stichwort darf höchstens {max} Zeichen lang sein.",
   "Keyword max length": "Maximale Stichwortlänge",
   "Maximum number of characters allowed for each keyword. Default is 50.": "Maximale Zeichenanzahl pro Stichwort. Standard ist 50.",
+  "Search mass-selection limit": "Limit für die Massenauswahl in der Suche",
+  "Maximum number of search results that can be selected at once. Default is 100.": "Maximale Anzahl der Suchergebnisse, die gleichzeitig ausgewählt werden können. Standard ist 100.",
   "Versions": "Versionen",
   "A property to identify the Events, all real or fictional": "Eine Eigenschaft zur Identifizierung realer oder fiktiver Ereignisse",
   "A tag for the purpose of identification or to give other information.": "Ein Tag zur Identifizierung oder zur Angabe weiterer Informationen.",

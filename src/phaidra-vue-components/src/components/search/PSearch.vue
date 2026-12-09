@@ -140,7 +140,7 @@
         <v-card>
           <v-card-title class="text-title-large font-weight-light text-white">{{ $t('Selection limit') }}</v-card-title>
           <v-card-text class="mt-4">
-            {{ $t('SELECTION_LIMIT', { limit: appconfig.search.selectionlimit }) }}
+            {{ $t('SELECTION_LIMIT', { limit: searchSelectionLimit }) }}
           </v-card-text>
           <v-card-actions>
             <v-spacer></v-spacer>
@@ -170,6 +170,7 @@ import '@/compiled-icons/material-toggle-check-box-outline-blank'
 import { buildDateFacet, updateFacetQueries, persAuthors, corpAuthors, deactivateFacetQueries, buildAccessibilityFacet, buildObjectTypeFacet } from './facets'
 import { buildParams, buildSearchDef, sortdef } from './utils'
 import { setSearchParams } from './location'
+import { resolveSearchSelectionLimit } from '../../utils/searchSelectionLimit'
 import { vocabulary } from '../../mixins/vocabulary'
 import phaidraNavigation from '../../mixins/phaidraNavigation'
 
@@ -208,8 +209,8 @@ export default {
     searchFiltersIncludeExclude: function () {
       return this.instance?.search_filters_include_exclude === true
     },
-    appconfig: function () {
-      return useRootStore()?.appconfig ?? {}
+    searchSelectionLimit: function () {
+      return resolveSearchSelectionLimit(this.instance)
     }
   },
   props: {
@@ -363,7 +364,7 @@ export default {
       this.search()
     },
     getAllResults: async function () {
-      if (this.total > this.appconfig.search.selectionlimit) {
+      if (this.total > this.searchSelectionLimit) {
         this.limitdialog = true
       } else {
         let { ands } = buildSearchDef(this)

@@ -1616,6 +1616,8 @@
   "Each keyword must be at most {max} characters.": "Ogni parola chiave può contenere al massimo {max} caratteri.",
   "Keyword max length": "Lunghezza massima delle parole chiave",
   "Maximum number of characters allowed for each keyword. Default is 50.": "Numero massimo di caratteri consentiti per ciascuna parola chiave. Il valore predefinito è 50.",
+  "Search mass-selection limit": "Limite di selezione multipla nella ricerca",
+  "Maximum number of search results that can be selected at once. Default is 100.": "Numero massimo di risultati di ricerca selezionabili contemporaneamente. Il valore predefinito è 100.",
   "A property to identify the Events, all real or fictional": "Una proprietà per identificare eventi reali o fittizi",
   "Access mode vocabulary": "Vocabolario delle modalità di accesso",
   "Accessibility control vocabulary": "Vocabolario dei controlli di accessibilità",

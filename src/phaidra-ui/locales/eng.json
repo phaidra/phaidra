@@ -786,6 +786,8 @@
     "meta_description_metadata_fields": "Overview of metadata fields used in the digital repository.",
     "Confirm each keyword with enter, max {max} characters": "Confirm each keyword with enter, max {max} characters",
     "Each keyword must be at most {max} characters.": "Each keyword must be at most {max} characters.",
+    "Search mass-selection limit": "Search mass-selection limit",
+    "Maximum number of search results that can be selected at once. Default is 100.": "Maximum number of search results that can be selected at once. Default is 100.",
     "SUBMIT_RELATED_REFERENCES": "Submit of an object referencing {pid}",
     "SUBMIT_RELATED_ISBACKSIDEOF": "Submit of the back side of {pid}",
     "SUBMIT_RELATED_ISTHUMBNAILFOR": "Submit of a thumbnail for {pid}",
