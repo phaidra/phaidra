@@ -219,6 +219,12 @@ export const formvalidation = {
       this.applyAsterisksToLabels()
     },
     markMandatoryWithoutKeywords() {
+      this.markMandatoryWithoutKeywordsFields(true)
+    },
+    markMandatoryWithoutKeywordsAndDescription() {
+      this.markMandatoryWithoutKeywordsFields(false)
+    },
+    markMandatoryWithoutKeywordsFields(requireDescription) {
       for (const s of this.form.sections) {
         for (const f of s.fields) {
           if (f.predicate === 'dcterms:type') {
@@ -233,8 +239,11 @@ export const formvalidation = {
           if (f.component === 'p-title' && !hasSchemaMetadata) {
             f.titleLabel = f.titleLabel ? this.addAsterixIfNotPresent(f.titleLabel) : this.addAsterixIfNotPresent(f.type)
           }
-          if ((f.predicate === 'bf:note') && (f.type === 'bf:Note') && !hasSchemaMetadata) {
+          if (requireDescription && (f.predicate === 'bf:note') && (f.type === 'bf:Note') && !hasSchemaMetadata) {
             f.label = this.addAsterixIfNotPresent(f.label)
+          }
+          if (!requireDescription && (f.predicate === 'bf:note') && (f.type === 'bf:Note')) {
+            f.required = false
           }
           if ((f.component === 'p-entity') || (f.component === 'p-entity-extended')) {
             // Only mutate labels if field doesn't have schema metadata
@@ -257,6 +266,15 @@ export const formvalidation = {
       }
       // Apply schema-based required flags
       this.applySchemaBasedRequired()
+      if (!requireDescription) {
+        for (const s of this.form.sections) {
+          for (const f of s.fields) {
+            if ((f.predicate === 'bf:note') && (f.type === 'bf:Note')) {
+              f.required = false
+            }
+          }
+        }
+      }
       // Apply asterisks to labels based on required prop (centralized)
       this.applyAsterisksToLabels()
     },
