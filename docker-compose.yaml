@@ -828,7 +828,7 @@ services:
   ############### tika agent ###############
   agent-tika:
     hostname: "agent-tika"
-    image: phaidraorg/agent-tika:408f2ba8
+    image: phaidraorg/agent-tika:c03bd831
     <<: [*common, *logs]
     volumes:
       - fedora:/mnt/fedora:ro
