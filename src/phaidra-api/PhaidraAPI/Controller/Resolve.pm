@@ -14,6 +14,11 @@ sub resolve {
   my $uri     = $self->param('uri');
   my $nocache = $self->param('nocache');
 
+  unless (defined $uri && $uri ne '') {
+    $self->render(json => {alerts => [{type => 'error', msg => 'Undefined uri'}]}, status => 400);
+    return;
+  }
+
   my $cachekey = $uri;
   my $cacheval = $self->app->chi->get($cachekey);
 

@@ -10,6 +10,11 @@ sub tooltip {
 
   my $id = $self->param('id');
 
+  unless (defined $id && $id ne '') {
+    $self->render(json => {alerts => [{type => 'error', msg => 'Undefined id'}]}, status => 400);
+    return;
+  }
+
   $self->render(json => {content => $self->l($id)});
 }
 

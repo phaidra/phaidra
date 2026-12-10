@@ -812,25 +812,6 @@
                 }
             }
         },
-        "/state": {
-            "get": {
-                "description": "Returns \"remote_address\". This method is used for monitoring.",
-                "summary": "Test api state",
-                "tags": [
-                    "misc"
-                ],
-                "responses": {
-                    "200": {
-                        "description": "The API is running!",
-                        "content": {
-                            "application/json": {
-                                "schema": {}
-                            }
-                        }
-                    }
-                }
-            }
-        },
         "/uwmetadata/tree": {
             "get": {
                 "summary": "Get uwmetadata structure.",
@@ -2552,6 +2533,7 @@
                     {
                         "in": "query",
                         "name": "uri",
+                        "required": true,
                         "schema": {
                             "type": "string"
                         },
@@ -3014,7 +2996,7 @@
                         "name": "uri",
                         "schema": {
                             "type": "string",
-                            "required": false
+                            "required": true
                         },
                         "example": "http://d-nb.info/gnd/4000044-8",
                         "description": "URI of term"
@@ -5539,63 +5521,6 @@
                             "application/json": {
                                 "schema": {
                                     "$ref": "#/components/schemas/default"
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-        },
-        "/object/{pid}/id": {
-            "get": {
-                "summary": "Get Dublin Core identifiers.",
-                "description": "Get a list of identifiers that are saved in Dublin Core as [http://purl.org/dc/terms/identifier](http://purl.org/dc/terms/identifier).",
-                "tags": [
-                    "object-advanced"
-                ],
-                "parameters": [
-                    {
-                        "in": "path",
-                        "name": "pid",
-                        "schema": {
-                            "type": "string",
-                            "required": true
-                        },
-                        "description": "object id"
-                    }
-                ],
-                "responses": {
-                    "200": {
-                        "description": "ids",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object",
-                                    "properties": {
-                                        "alerts": {
-                                            "type": "array",
-                                            "items": {
-                                                "type": "object",
-                                                "properties": {
-                                                    "msg": {
-                                                        "type": "string"
-                                                    },
-                                                    "type": {
-                                                        "type": "string"
-                                                    }
-                                                }
-                                            }
-                                        },
-                                        "ids": {
-                                            "type": "array",
-                                            "items": {
-                                                "type": "string"
-                                            }
-                                        },
-                                        "status": {
-                                            "type": "string"
-                                        }
-                                    }
                                 }
                             }
                         }
@@ -16130,7 +16055,7 @@
                         "schema": {
                             "type": "string"
                         },
-                        "description": "Help text id (not validated; missing id still returns 200)"
+                        "description": "Help text id"
                     }
                 ],
                 "responses": {
