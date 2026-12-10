@@ -38,9 +38,9 @@ async function extractPdfText(pdfFilePath, pid) {
   const tikaConfigPath = path.join(__dirname, 'tika-config.xml');
   const args = ['-jar', config.tika.jarPath, '--config=' + tikaConfigPath, '-t', pdfFilePath];
   const options = { timeout: config.tika.timeoutMs, maxBuffer: 50 * 1024 * 1024 };
-  console.log(`Extraction start pid=${pid}`, new Date().toISOString());
+  console.log(new Date().toISOString(), `Extraction start pid=${pid}`);
   const { stdout } = await execFileAsync('java', args, options);
-  console.log(`Extraction end pid=${pid} extractedTextLength=${stdout.length}`, new Date().toISOString());
+  console.log(new Date().toISOString(), `Extraction end pid=${pid} extractedTextLength=${stdout.length}`);
   return stdout;
 }
 
