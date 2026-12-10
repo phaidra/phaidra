@@ -879,7 +879,7 @@ systemctl --user restart docker
    }
    ```
    
-   Also, add the following line to `~/.config/systemd/user/docker.service.d/override.conf`:
+   ONLY FOR Docker < 29.5.0: add the following line to `~/.config/systemd/user/docker.service.d/override.conf`:
    
    ```
    Environment=DOCKERD_ROOTLESS_ROOTLESSKIT_FLAGS="-p 0.0.0.0:9323:9323/tcp"
