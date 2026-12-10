@@ -34,14 +34,13 @@ async function updateJobStatus(pid, status, setFields = {}, agent = 'tika') {
   await jobsCollection.updateOne({ pid, agent }, update);
 }
 
-async function extractPdfText(pdfFilePath) {
+async function extractPdfText(pdfFilePath, pid) {
   const tikaConfigPath = path.join(__dirname, 'tika-config.xml');
   const args = ['-jar', config.tika.jarPath, '--config=' + tikaConfigPath, '-t', pdfFilePath];
   const options = { timeout: config.tika.timeoutMs, maxBuffer: 50 * 1024 * 1024 };
-  console.log("START TIKA PDF EXTRACTION", new Date().toISOString());
-  console.log("Using config:", tikaConfigPath);
+  console.log(`Extraction start pid=${pid}`, new Date().toISOString());
   const { stdout } = await execFileAsync('java', args, options);
-  console.log("END TIKA PDF EXTRACTION", new Date().toISOString());
+  console.log(`Extraction end pid=${pid} extractedTextLength=${stdout.length}`, new Date().toISOString());
   return stdout;
 }
 
@@ -60,13 +59,13 @@ async function processJob(job) {
     await updateJobStatus(job.pid, 'processing');
 
     const pdfPath = path.resolve(job.path);
-    const text = await extractPdfText(pdfPath);
+    const text = await extractPdfText(pdfPath, job.pid);
     // Send text to Solr and mark finished
     await updateSolr(job.pid, text);
     await updateJobStatus(job.pid, 'finished', { solr_updated_at: new Date().toISOString() });
     return true;
   } catch (error) {
-    console.error('pdf extraction job failed:', error);
+    console.error(`PDF extraction job failed pid=${job.pid}:`, error && error.message ? error.message : String(error));
     await updateJobStatus(job.pid, 'failed', { error: String(error && error.message ? error.message : error) });
     return false;
   }
