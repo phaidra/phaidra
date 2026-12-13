@@ -26,11 +26,11 @@ and an exact callback URL:
     "clients": [
       {
         "clientid": "ir",
-        "callbackurl": "https://uscholar.phaidra.org/auth/shibboleth"
+        "callbackurl": "https://institutional-repository.phaidra.org/auth/shibboleth"
       },
       {
         "clientid": "mediathekzeitgeschichte",
-        "callbackurl": "https://mediathek-zeitgeschichte.example.org/auth/shibboleth"
+        "callbackurl": "https://media-library.phaidra.org/auth/shibboleth"
       }
     ]
   }
