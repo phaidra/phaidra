@@ -911,6 +911,42 @@
                 <v-row>
                   <v-col>
                     <v-card variant="outlined">
+                      <v-card-title class="text-title-large font-weight-light text-white">{{ $t("Authn gateway") }}</v-card-title>
+                      <v-card-text>
+                        <div
+                          v-for="(client, index) in parsedPrivateConfigData.authngateway.clients"
+                          :key="index"
+                          class="mb-4"
+                        >
+                          <v-row>
+                            <v-col cols="12" md="4">
+                              <v-text-field
+                                :label="$t('Client ID')"
+                                v-model="client.clientid"
+                                autocomplete="off"
+                              ></v-text-field>
+                            </v-col>
+                            <v-col cols="12" md="7">
+                              <v-text-field
+                                :label="$t('Callback URL')"
+                                v-model="client.callbackurl"
+                                autocomplete="off"
+                              ></v-text-field>
+                            </v-col>
+                            <v-col cols="12" md="1" class="d-flex align-center">
+                              <v-btn color="error" variant="text" @click="removeAuthnGatewayClient(index)">{{ $t('Remove') }}</v-btn>
+                            </v-col>
+                          </v-row>
+                        </div>
+                        <v-btn color="primary" variant="text" @click="addAuthnGatewayClient">{{ $t('Add client') }}</v-btn>
+                      </v-card-text>
+                    </v-card>
+                  </v-col>
+                  <v-col cols="6" class="mt-6">{{ $t("Exact callback URLs allowed to receive completed Shibboleth logins.") }}</v-col>
+                </v-row>
+                <v-row>
+                  <v-col>
+                    <v-card variant="outlined">
                       <v-card-title class="text-title-large font-weight-light text-white">{{ $t("Handle") }}</v-card-title>
                       <v-card-text>
                         <v-row>
@@ -1669,7 +1705,11 @@ export default {
       selectedTemplateId: null,
       jsonInput: "",
       parsedPublicConfigData: {},
-      parsedPrivateConfigData: {},
+      parsedPrivateConfigData: {
+        authngateway: {
+          clients: []
+        }
+      },
       data_orgunits: [],
       data_orgunits_text: '',
       data_vocabularies: {},
@@ -2001,6 +2041,15 @@ export default {
     removeQueryReport: function (index) {
       this.parsedPrivateConfigData.reportingquerycountreports.splice(index, 1)
     },
+    addAuthnGatewayClient: function () {
+      this.parsedPrivateConfigData.authngateway.clients.push({
+        clientid: '',
+        callbackurl: ''
+      })
+    },
+    removeAuthnGatewayClient: function (index) {
+      this.parsedPrivateConfigData.authngateway.clients.splice(index, 1)
+    },
     getExistingAppSetting: async function () {
       this.loading = true
       let response = null;
@@ -2057,6 +2106,9 @@ export default {
 
       if (response?.data?.private_config) {
         this.parsedPrivateConfigData = { ...response?.data?.private_config }
+      }
+      if (!this.parsedPrivateConfigData.authngateway || !Array.isArray(this.parsedPrivateConfigData.authngateway.clients)) {
+        this.parsedPrivateConfigData.authngateway = { clients: [] }
       }
       if (!this.parsedPrivateConfigData.openpolicyfinderurl) {
         this.parsedPrivateConfigData.openpolicyfinderurl = 'https://api.openpolicyfinder.jisc.ac.uk/retrieve'

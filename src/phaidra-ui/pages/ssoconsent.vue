@@ -41,8 +41,9 @@ export default {
     },
     async login () {
       const params = new URLSearchParams({ consentversion: this.touVersion })
-      if (this.$route.query.client === 'ir') {
-        params.set('client', 'ir')
+      const client = this.$route.query.client
+      if (typeof client === 'string' && client) {
+        params.set('client', client)
       }
       const returnto = this.$route.query.returnto
       // harden a bit against open redirects
@@ -54,7 +55,7 @@ export default {
   },
   created: async function () {
     const returnto = this.$route.query.returnto
-    if (this.$route.query.client !== 'ir' && typeof returnto === 'string' && returnto.startsWith('/') && !returnto.startsWith('//') && !/[\\\u0000-\u001f\u007f]/.test(returnto)) {
+    if (!this.$route.query.client && typeof returnto === 'string' && returnto.startsWith('/') && !returnto.startsWith('//') && !/[\\\u0000-\u001f\u007f]/.test(returnto)) {
       try {
         localStorage.setItem('redirect', returnto)
       } catch (_) {}

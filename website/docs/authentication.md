@@ -14,13 +14,38 @@ PHAIDRA can be coupled with various mechanisms for authentication and the retrie
 
 Often the authentication is tailored for a particular institution, e.g. using institution's LDAP, or it's user database (via a small SCIM adapter), etc.
 
-## Institutional repository login
+## Authn gateway clients
 
-When the public admin configuration contains `irbaseurl`, Shibboleth can return logins initiated by `phaidra-ir` to that IR. The IR starts authentication at `/login?client=ir&returnto=/path`; ordinary PHAIDRA logins without `client=ir` continue to return to `phaidra-ui`.
+Applications that use PHAIDRA authentication (institutional repository, media library) must be registered in the private
+configuration under `authngateway.clients`. Each entry contains a unique client ID
+and an exact callback URL:
 
-`irbaseurl` is the IR hostname, for example `scholar.example.edu`. PHAIDRA and the IR must use HTTPS sibling hosts under the same parent domain so the PHAIDRA `SameSite=Strict` session cookie is available to credentialed API requests. Return paths are restricted to local paths, and the callback origin is always derived from the server-side `irbaseurl` setting.
+```json
+{
+  "authngateway": {
+    "clients": [
+      {
+        "clientid": "ir",
+        "callbackurl": "https://uscholar.phaidra.org/auth/shibboleth"
+      },
+      {
+        "clientid": "mediathekzeitgeschichte",
+        "callbackurl": "https://mediathek-zeitgeschichte.example.org/auth/shibboleth"
+      }
+    ]
+  }
+}
+```
 
-Local-account login remains available through the IR's direct `/nossologin` route.
+The application starts authentication at `/login?client=<clientid>&returnto=/path`.
+PHAIDRA rejects unregistered clients and constructs the redirect from the registered
+callback URL; callback URLs supplied by a request are never accepted. Production
+callbacks must use HTTPS. HTTP is accepted only for loopback development addresses.
+The optional `returnto` value is restricted to a local path and is passed to the
+registered callback as a query parameter.
+
+Applications and PHAIDRA must use a cookie and CORS configuration that permits the
+callback application to make credentialed API requests.
 
 ## Attributes
 

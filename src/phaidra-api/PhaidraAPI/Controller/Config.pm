@@ -7,6 +7,7 @@ use base 'Mojolicious::Controller';
 use Mojo::ByteStream qw(b);
 use Mojo::JSON       qw(encode_json decode_json);
 use PhaidraAPI::Model::Config;
+use PhaidraAPI::Model::AuthnGateway;
 
 sub post_public_config {
   my $self = shift;
@@ -73,6 +74,17 @@ sub post_private_config {
     unshift @{$res->{alerts}}, {type => 'error', msg => $@};
     $res->{status} = 400;
     $self->render(json => $res, status => $res->{status});
+    return;
+  }
+
+  unless (ref($private_config) eq 'HASH') {
+    $self->render(json => {alerts => [{type => 'error', msg => 'Private configuration must be an object'}]}, status => 400);
+    return;
+  }
+
+  my $authn_gateway_error = PhaidraAPI::Model::AuthnGateway->new->validate_config($private_config->{authngateway});
+  if ($authn_gateway_error) {
+    $self->render(json => {alerts => [{type => 'error', msg => $authn_gateway_error}]}, status => 400);
     return;
   }
 
