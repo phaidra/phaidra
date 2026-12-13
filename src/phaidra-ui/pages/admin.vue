@@ -942,7 +942,7 @@
                       </v-card-text>
                     </v-card>
                   </v-col>
-                  <v-col cols="6" class="mt-6">{{ $t("Exact callback URLs allowed to receive completed Shibboleth logins.") }}</v-col>
+                  <v-col cols="6" class="mt-6">{{ $t("Exact client callback URL pairs allowed to receive completed Shibboleth logins.") }}</v-col>
                 </v-row>
                 <v-row>
                   <v-col>

@@ -44,9 +44,6 @@ callbacks must use HTTPS. HTTP is accepted only for loopback development address
 The optional `returnto` value is restricted to a local path and is passed to the
 registered callback as a query parameter.
 
-Applications and PHAIDRA must use a cookie and CORS configuration that permits the
-callback application to make credentialed API requests.
-
 ## Attributes
 
 User attributes are useful to display basic information about owner accounts (name, email) as well as for authorization (affiliation, groups). Information about organisational structure is also helpful, i.e. for restricting object access to particular org units (if coupled with retrieving user's affiliation upon login) or for association of objects to units. The organigramm is implemented as a static JSON in configuration.

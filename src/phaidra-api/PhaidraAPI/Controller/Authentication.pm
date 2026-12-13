@@ -570,6 +570,9 @@ sub signin_shib {
     $cookie->secure(1);
     $cookie->samesite('Strict');
     $cookie->path('/');
+
+    # set after phaidra-ir was migrated to shib login
+    # $cookie->httponly(1);
     $self->tx->res->cookies($cookie);
 
   }
