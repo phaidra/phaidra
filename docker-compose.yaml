@@ -217,7 +217,7 @@ services:
   ############### httpd ###############
   httpd-demo-local:
     hostname: "httpd"
-    image: phaidraorg/httpd-demo-dist:50c5c94b
+    image: phaidraorg/httpd-demo-dist:eb9aa3da
     <<: [*common, *logs, *configs]
     ports:
       - "${PHAIDRA_HOSTPORT:-8899}:80"
@@ -230,7 +230,7 @@ services:
 
   httpd-demo-s3:
     hostname: "httpd"
-    image: phaidraorg/httpd-demo-dist:50c5c94b
+    image: phaidraorg/httpd-demo-dist:eb9aa3da
     <<: [*common, *logs, *configs]
     ports:
       - "${PHAIDRA_HOSTPORT:-8899}:80"
@@ -243,7 +243,7 @@ services:
 
   httpd-ssl-local:
     hostname: "httpd"
-    image: phaidraorg/httpd-ssl-dist:52046fc7
+    image: phaidraorg/httpd-ssl-dist:eb9aa3da
     <<: [*common, *logs, *configs]
     ports:
       - "80:80"
@@ -260,7 +260,7 @@ services:
 
   httpd-ssl-s3:
     hostname: "httpd"
-    image: phaidraorg/httpd-ssl-dist:52046fc7
+    image: phaidraorg/httpd-ssl-dist:eb9aa3da
     <<: [*common, *logs, *configs]
     ports:
       - "80:80"
@@ -276,7 +276,7 @@ services:
 
   httpd-shib-local:
     hostname: "httpd"
-    image: phaidraorg/httpd-shib-dist:52046fc7
+    image: phaidraorg/httpd-shib-dist:eb9aa3da
     <<: [*common, *logs, *configs]
     ports:
       - "80:80"
@@ -295,7 +295,7 @@ services:
 
   httpd-shib-s3:
     hostname: "httpd"
-    image: phaidraorg/httpd-shib-dist:52046fc7
+    image: phaidraorg/httpd-shib-dist:eb9aa3da
     <<: [*common, *logs, *configs]
     ports:
       - "80:80"
