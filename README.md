@@ -894,7 +894,13 @@ systemctl --user restart docker
 
 ### Use the LXC driver as an alternative to slirp4netns
 
-In medium/high load environments, slirp4netns can use about 100% CPU because it is a user space single thread utility. To balance security and performance, lxc networking via a setuid executable is an alternative to slirp4netns. The LXC utility sets up a kernel network, providing full networking performance. To implement it, follow the above “set up rootlesskit” guide, replacing the slirp4netns parts with the lxc ones. To support IP propagation, Docker version > 29.5 should be used. Note: if you’re moving from slirp4netns to lxc, to avoid stuck containers, please down the composer and stop the docker service before
+In medium/high load environments, slirp4netns can use about 100% CPU because it is a user space single thread utility. To balance security and performance, lxc networking via a setuid executable is an alternative to slirp4netns. The LXC utility sets up a kernel network, providing full networking performance. To implement it, follow the above “set up rootlesskit” guide, replacing the slirp4netns parts with the lxc ones.
+
+
+WARNING: To support IP propagation, Docker version > 29.5 \ rootlesskit v3.0+ should be used. This is essential in protecting the administrative endpoints.
+
+
+Note: if you’re moving from slirp4netns to lxc, to avoid stuck containers, please down the composer and stop the docker service before
 
 ```
 # INSTALLATION
