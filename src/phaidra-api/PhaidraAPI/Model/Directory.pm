@@ -1028,17 +1028,6 @@ sub _get_user_data {
         for my $orgScim (@{$data->{groups}}) {
           if ($orgScim->{value}) {
             push @orgul1, $orgScim->{value};
-
-            # HACK: pass this to "department"/level 2 as well since (afaik)
-            # it does not really matter whether the org unit is level 1
-            # or level 2 (there's no instance where the IDs of org units
-            # on level 1 and 2 would be the same) and sometimes
-            # the flat org structures are implemented on level 1 only
-            # and sometimes on level 2 only.
-            # Later on, we shold remove this level distinction from access
-            # rights definition (would require migrating the access restrictions
-            # in objects though).
-            push @orgul2, $orgScim->{value};
           }
         }
       }
@@ -1071,7 +1060,21 @@ sub _get_user_data {
 
   my $groups = $self->get_member_groups($c, $username);
 
-  my $res = {username => $username, firstname => $fname, lastname => $lname, ldapgroups => $ldapgroups, groups => $groups, email => $email, affiliation => \@affiliation, org_units_l1 => \@orgul1, org_units_l2 => \@orgul2, displayname => $description};
+  my %seen_org_units;
+  my @org_unit_notations = grep {defined && length && !$seen_org_units{$_}++} (@orgul1, @orgul2);
+  my $res                = {
+    username           => $username,
+    firstname          => $fname,
+    lastname           => $lname,
+    ldapgroups         => $ldapgroups,
+    groups             => $groups,
+    email              => $email,
+    affiliation        => \@affiliation,
+    org_unit_notations => \@org_unit_notations,
+    org_units_l1       => [@org_unit_notations],
+    org_units_l2       => [@org_unit_notations],
+    displayname        => $description
+  };
   if ($db_user) {
     $res->{firstname}   = $db_user->{firstname}   if defined $db_user->{firstname};
     $res->{lastname}    = $db_user->{lastname}    if defined $db_user->{lastname};
@@ -1100,22 +1103,20 @@ sub _get_user_data {
     my $org_units_sth = $dbh->prepare('SELECT org_unit_id FROM user_org_units WHERE user_id=?');
     $org_units_sth->execute($db_user->{id});
     my $configured_org_units = $self->_get_org_units($c);
-    @orgul1 = ();
-    @orgul2 = ();
-    my (%seen_l1, %seen_l2);
+    @org_unit_notations = ();
+    %seen_org_units     = ();
     while (my $org_unit = $org_units_sth->fetchrow_hashref) {
       my $path = $self->_org_unit_path_for_id($configured_org_units, $org_unit->{org_unit_id});
       next unless $path;
-      my $top_level = shift @{$path};
-      push @orgul1, $top_level unless $seen_l1{$top_level}++;
-      for my $subunit (@{$path}) {
-        push @orgul2, $subunit unless $seen_l2{$subunit}++;
+      for my $notation (@{$path}) {
+        push @org_unit_notations, $notation unless $seen_org_units{$notation}++;
       }
     }
-    $res->{org_units_l1} = \@orgul1;
-    $res->{org_units_l2} = \@orgul2;
-    $res->{ldapgroups}   = [];
-    $res->{isadmin}      = 1 if grep {$_ eq 'admin'} @{$res->{roles} || []};
+    $res->{org_unit_notations} = \@org_unit_notations;
+    $res->{org_units_l1}       = [@org_unit_notations];
+    $res->{org_units_l2}       = [@org_unit_notations];
+    $res->{ldapgroups}         = [];
+    $res->{isadmin}            = 1 if grep {$_ eq 'admin'} @{$res->{roles} || []};
   }
 
   $c->app->log->info("get_user_data: " . $c->app->dumper($res));

@@ -730,6 +730,7 @@ export const useRootStore = defineStore('root', {
       firstname: logindata.firstname,
       lastname: logindata.lastname,
       email: logindata.email,
+      org_unit_notations: logindata.org_unit_notations,
       org_units_l1: logindata.org_units_l1,
       org_units_l2: logindata.org_units_l2,
       roles: logindata.roles,

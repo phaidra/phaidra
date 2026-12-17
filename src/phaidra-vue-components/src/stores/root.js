@@ -74,6 +74,7 @@ export const useRootStore = defineStore('root', {
       this.user.firstname = logindata.firstname
       this.user.lastname = logindata.lastname
       this.user.email = logindata.email
+      this.user.org_unit_notations = logindata.org_unit_notations
       this.user.org_units_l1 = logindata.org_units_l1
       this.user.org_units_l2 = logindata.org_units_l2
     },

@@ -479,7 +479,7 @@ sub signin_shib {
     my $directory_data                       = $directory_model->get_external_user_data($self, $username) || {};
     my $save_remote_user_personal_attributes = $privconfig->{saveremoteuserpersonalattributes};
     my %seen_org_units;
-    my @org_unit_notations = grep {defined && length && !$seen_org_units{$_}++} (@{$directory_data->{org_units_l1} || []}, @{$directory_data->{org_units_l2} || []});
+    my @org_unit_notations = grep {defined && length && !$seen_org_units{$_}++} (@{$directory_data->{org_unit_notations} || []}, @{$directory_data->{org_units_l1} || []}, @{$directory_data->{org_units_l2} || []});
     my $org_unit_ids       = $directory_model->org_unit_ids_for_notations($self, \@org_unit_notations);
     my $provisioned;
     eval {
@@ -522,13 +522,14 @@ sub signin_shib {
 
     my $userData = $directory_model->get_user_data($self, $username);
     if (!$save_remote_user_personal_attributes) {
-      $userData->{firstname}    = $firstname;
-      $userData->{lastname}     = $lastname;
-      $userData->{email}        = $email;
-      $userData->{affiliation}  = [grep {length} split(';', $affiliation || '')];
-      $userData->{org_units_l1} = $directory_data->{org_units_l1} || [];
-      $userData->{org_units_l2} = $directory_data->{org_units_l2} || [];
-      $userData->{displayname}  = join(' ', grep {defined && length} ($firstname, $lastname));
+      $userData->{firstname}          = $firstname;
+      $userData->{lastname}           = $lastname;
+      $userData->{email}              = $email;
+      $userData->{affiliation}        = [grep {length} split(';', $affiliation || '')];
+      $userData->{org_unit_notations} = $directory_data->{org_unit_notations} || [];
+      $userData->{org_units_l1}       = $directory_data->{org_units_l1}       || [];
+      $userData->{org_units_l2}       = $directory_data->{org_units_l2}       || [];
+      $userData->{displayname}        = join(' ', grep {defined && length} ($firstname, $lastname));
     }
     my $org_units_l1;
     my $org_units_l2;

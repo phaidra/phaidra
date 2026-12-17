@@ -230,6 +230,8 @@ sub check_rights_legacy {
   my $rights = $rightsres->{rights};
 
   my $rightsAreEmpty = 1;
+  my %seen_org_units;
+  my @org_unit_notations = grep {defined && length && !$seen_org_units{$_}++} (@{$userdata->{org_unit_notations} || []}, @{$userdata->{org_units_l1} || []}, @{$userdata->{org_units_l2} || []});
 
   if (exists($rights->{'username'})) {
     $rightsAreEmpty = 0;
@@ -281,9 +283,9 @@ sub check_rights_legacy {
       else {
         $v = $def;
       }
-      for my $orgul2 (@{$userdata->{org_units_l2}}) {
-        if ($orgul2 eq $v) {
-          $c->app->log->info("Authz op[$op] pid[$pid] username[$currentuser] GRANTED: rule orgul2[$orgul2]");
+      for my $org_unit_notation (@org_unit_notations) {
+        if ($org_unit_notation eq $v) {
+          $c->app->log->info("Authz op[$op] pid[$pid] username[$currentuser] GRANTED: rule orgunit[$org_unit_notation]");
           $res->{rights} = 'ro';
           $res->{status} = 200;
           return $res;
@@ -302,9 +304,9 @@ sub check_rights_legacy {
       else {
         $v = $def;
       }
-      for my $orgul1 (@{$userdata->{org_units_l1}}) {
-        if ($orgul1 eq $v) {
-          $c->app->log->info("Authz op[$op] pid[$pid] username[$currentuser] GRANTED: rule orgul1[$orgul1]");
+      for my $org_unit_notation (@org_unit_notations) {
+        if ($org_unit_notation eq $v) {
+          $c->app->log->info("Authz op[$op] pid[$pid] username[$currentuser] GRANTED: rule orgunit[$org_unit_notation]");
           $res->{rights} = 'ro';
           $res->{status} = 200;
           return $res;

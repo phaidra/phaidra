@@ -22367,6 +22367,12 @@
             "user_data": {
                 "type": "object",
                 "properties": {
+                    "org_unit_notations": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
                     "org_units_l1": {
                         "type": "array",
                         "items": {

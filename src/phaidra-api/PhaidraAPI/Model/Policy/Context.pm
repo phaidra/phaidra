@@ -94,13 +94,18 @@ sub _build_subject {
 
   # prefer remote user attributes if available
   if ($c->stash->{remote_user}) {
-    $affiliations             = [grep {length} split(';', $c->stash->{affiliation}  // '')];
-    $org_units_l1             = [grep {length} split(',', $c->stash->{org_units_l1} // '')];
-    $org_units_l2             = [grep {length} split(',', $c->stash->{org_units_l2} // '')];
-    $userdata->{affiliation}  = $affiliations;
-    $userdata->{org_units_l1} = $org_units_l1;
-    $userdata->{org_units_l2} = $org_units_l2;
+    $affiliations                   = [grep {length} split(';', $c->stash->{affiliation}  // '')];
+    $org_units_l1                   = [grep {length} split(',', $c->stash->{org_units_l1} // '')];
+    $org_units_l2                   = [grep {length} split(',', $c->stash->{org_units_l2} // '')];
+    $userdata->{affiliation}        = $affiliations;
+    $userdata->{org_unit_notations} = [];
+    $userdata->{org_units_l1}       = $org_units_l1;
+    $userdata->{org_units_l2}       = $org_units_l2;
   }
+
+  my %seen_org_units;
+  my @org_unit_notations = grep {defined && length && !$seen_org_units{$_}++} (@{$userdata->{org_unit_notations} || []}, @{$org_units_l1}, @{$org_units_l2});
+  $userdata->{org_unit_notations} = \@org_unit_notations;
 
   my @roles = $self->_compute_roles($c, $username, $userdata);
 
@@ -125,17 +130,18 @@ sub _build_subject {
   }
 
   return {
-    username       => $username // '',
-    authenticated  => $username ? true : false,
-    auth_method    => $auth_method,
-    roles          => \@roles,
-    affiliations   => $affiliations,
-    org_units_l1   => $org_units_l1,
-    org_units_l2   => $org_units_l2,
-    ldap_groups    => $userdata->{ldapgroups} // [],
-    project_groups => \@project_groups,
-    remote_address => $remote_address // '',
-    ip             => $remote_address // '',
+    username           => $username // '',
+    authenticated      => $username ? true : false,
+    auth_method        => $auth_method,
+    roles              => \@roles,
+    affiliations       => $affiliations,
+    org_unit_notations => \@org_unit_notations,
+    org_units_l1       => $org_units_l1,
+    org_units_l2       => $org_units_l2,
+    ldap_groups        => $userdata->{ldapgroups} // [],
+    project_groups     => \@project_groups,
+    remote_address     => $remote_address // '',
+    ip                 => $remote_address // '',
   };
 }
 

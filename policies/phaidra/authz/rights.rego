@@ -37,15 +37,27 @@ matching_rule if {
 matching_rule if {
 	some rule in input.resource.rights.department
 	helpers.rights_rule_active(rule)
-	some dept in input.subject.org_units_l2
-	helpers.rights_value(rule) == dept
+	some ou in subject_org_units
+	helpers.rights_value(rule) == ou
 }
 
 matching_rule if {
 	some rule in input.resource.rights.faculty
 	helpers.rights_rule_active(rule)
-	some fac in input.subject.org_units_l1
-	helpers.rights_value(rule) == fac
+	some ou in subject_org_units
+	helpers.rights_value(rule) == ou
+}
+
+subject_org_units contains ou if {
+	some ou in input.subject.org_unit_notations
+}
+
+subject_org_units contains ou if {
+	some ou in input.subject.org_units_l1
+}
+
+subject_org_units contains ou if {
+	some ou in input.subject.org_units_l2
 }
 
 matching_rule if {

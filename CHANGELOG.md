@@ -2,6 +2,8 @@
 
 phaidra-ui was migrated to Nuxt 4.
 
+`org_units_l1` and `org_units_l2` are deprecated. Organization-unit membership is now exposed through `org_unit_notations`, and authorization merges both legacy fields when processing older sessions or clients. Existing `faculty` and `department` entries in RIGHTS datastreams remain unchanged and do not require migration.
+
 ## Upgrade
 
 ### Include/exclude search filters and Uwmetadata
