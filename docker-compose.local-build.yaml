@@ -1,0 +1,84 @@
+services:
+  httpd-shib-dev:
+    build:
+      context: .
+      dockerfile: dockerfiles/httpd-shib-base.dockerfile
+    pull_policy: build
+
+  api-local-dev:
+    build:
+      context: .
+      dockerfile: dockerfiles/api-base.dockerfile
+    pull_policy: build
+
+  api-s3-dev:
+    build:
+      context: .
+      dockerfile: dockerfiles/api-base.dockerfile
+    pull_policy: build
+
+  agent-libvips-local-dev:
+    build:
+      context: .
+      dockerfile: dockerfiles/agent-libvips-base.dockerfile
+    pull_policy: build
+
+  agent-libvips-s3-dev:
+    build:
+      context: .
+      dockerfile: dockerfiles/agent-libvips-base.dockerfile
+    pull_policy: build
+
+  agent-opencast-dev:
+    build:
+      context: .
+      dockerfile: dockerfiles/agent-opencast-base.dockerfile
+    pull_policy: build
+
+  agent-obj2gltf:
+    build:
+      context: .
+      dockerfile: dockerfiles/agent-obj2gltf.dockerfile
+    pull_policy: build
+
+  agent-tika:
+    build:
+      context: .
+      dockerfile: dockerfiles/agent-tika.dockerfile
+    pull_policy: build
+
+  agent-unzip:
+    build:
+      context: .
+      dockerfile: dockerfiles/agent-unzip.dockerfile
+    pull_policy: build
+
+  camel-toolbox:
+    build:
+      context: .
+      dockerfile: dockerfiles/camel.dockerfile
+    pull_policy: build
+
+  chronos-dev:
+    build:
+      context: .
+      dockerfile: dockerfiles/chronos-base.dockerfile
+    pull_policy: build
+
+  chronos-s3-dev:
+    build:
+      context: .
+      dockerfile: dockerfiles/chronos-base.dockerfile
+    pull_policy: build
+
+  imageserver-s3:
+    build:
+      context: .
+      dockerfile: dockerfiles/imageserver.dockerfile
+    pull_policy: build
+
+  openldap-dev:
+    build:
+      context: .
+      dockerfile: dockerfiles/openldap-dist.dockerfile
+    pull_policy: build

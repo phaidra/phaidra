@@ -380,7 +380,7 @@ repository. Available profiles are:
 
 Start a profile with Compose watch enabled:
 
-```
+```console
 docker compose --profile demo-local-dev up --watch
 ```
 
@@ -397,13 +397,31 @@ watch applies changes as follows:
 The watch process stays in the foreground. To run the services detached, use
 two terminals instead:
 
-```
+```console
 # Terminal 1
 docker compose --profile demo-local-dev up -d
 
 # Terminal 2
 docker compose --profile demo-local-dev watch
 ```
+
+### Build development base images locally
+
+By default, development profiles pull the published `phaidraorg/*-base`
+images. To test changes to the base Dockerfiles, add the local-build override:
+
+```console
+docker compose \
+  -f docker-compose.yaml \
+  -f docker-compose.local-build.yaml \
+  --profile demo-local-dev \
+  up --watch
+```
+
+The override builds all PHAIDRA images used by the selected development profile
+when a corresponding Dockerfile exists in this repository. Replace
+`demo-local-dev` with another development profile as needed. The override also
+supports `agent-opencast-dev` from the `external-opencast-dev` profile.
 
 Do not add a bind mount for `src/phaidra-api` at
 `/usr/local/phaidra/phaidra-api`. It overlaps the Compose watch target and
