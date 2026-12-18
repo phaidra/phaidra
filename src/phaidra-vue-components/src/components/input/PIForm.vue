@@ -918,7 +918,7 @@
       </v-window-item>
       <v-window-item value="preview" v-if="(submittype !== 'container') && enablepreview" class="pa-4">
         <p-d-jsonld :jsonld="jsonld"></p-d-jsonld>
-        <div class="d-flex justify-end ga-2">
+        <div class="d-flex justify-end ga-2 mt-4">
           <v-btn
             v-if="!hideUploadButton && !disableChecksum && !hideAddFileChecksum && !deferredUpload && submittype !== 'collection' && submittype !== 'resource'"
             large
