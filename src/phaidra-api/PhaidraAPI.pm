@@ -280,7 +280,7 @@ sub startup {
 
         my $url_path = $c->req->url->path;
         $url_path = $url_path->to_string if ref($url_path);
-        if ($url_path =~ m{/object/\Q$pid\E/index}) {
+        if ($c->req->method eq 'POST' && $url_path =~ m{/object/\Q$pid\E/index$}) {
           return $next->();
         }
 
@@ -460,7 +460,6 @@ sub startup {
   $r->get('openapi/json')                           ->to('utils#openapi_json');
   $r->get('languages')                              ->to('languages#get_languages');
   $r->get('licenses')                               ->to('licenses#get_licenses');
-  $r->get('state')                                  ->to('utils#state');
   $r->get('robotstxt')                              ->to('utils#robots_txt');
 
   $r->get('uwmetadata/tree')                        ->to('uwmetadata#tree');
@@ -553,8 +552,6 @@ sub startup {
   $r->get('object/:pid/cmodel')                     ->to('object#get_cmodel');
   $r->get('object/:pid/relationships')              ->to('relationships#get');
   $r->get('object/:pid/iiifmanifest')               ->to('iiifmanifest#get_iiif_manifest');
-  $r->get('object/:pid/id')                         ->to('search#id');
-  
   $r->get('stats/aggregates')                       ->to('stats#aggregates');
   $r->get('stats/disciplines')                      ->to('stats#disciplines');
   $r->get('stats/:pid')                             ->to('stats#stats');

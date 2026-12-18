@@ -15,6 +15,11 @@ sub get_vocabulary {
   my $uri     = $self->param('uri');
   my $nocache = $self->param('nocache');
 
+  unless (defined $uri && $uri ne '') {
+    $self->render(json => {alerts => [{type => 'error', msg => 'Undefined uri'}]}, status => 400);
+    return;
+  }
+
   my $vocabulary_model = PhaidraAPI::Model::Vocabulary->new;
 
   my $res = $vocabulary_model->get_vocabulary($self, $uri, $nocache);

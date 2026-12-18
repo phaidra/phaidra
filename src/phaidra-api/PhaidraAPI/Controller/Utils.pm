@@ -171,11 +171,6 @@ sub imageserver_storage_avg_year {
   $self->render(json => {year => 0 + $year, months => \%avg_by_month, status => 200}, status => 200);
 }
 
-sub state {
-  my $self = shift;
-  $self->render(text => "remote_address:" . $self->tx->remote_address, status => 200);
-}
-
 sub openapi {
   my $self = shift;
   $self->stash(scheme   => $self->config->{scheme});
