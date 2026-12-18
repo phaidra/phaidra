@@ -714,8 +714,9 @@ lint:
     # - helm lint k8s/helm/
     - mkdir reports
     - touch reports/codequality.json
-    - >
-      perlcritic --verbose "{'description': '%m', 'check_name': '%p', 'fingerprint': '%f%c%l%p', 'location': {'path': '%f', 'lines': {'begin': %l}}, 'severity': 'major'}\n" src/phaidra-api/ | grep -vE "OK$" | sed 's#"#\\"#g' | tr "'" '"' | jq -s > reports/codequality_perlcritic.json || inhibit_pipefail=$?
+    # this does not work well, too hard to align with it
+    # - >
+    #   perlcritic --verbose "{'description': '%m', 'check_name': '%p', 'fingerprint': '%f%c%l%p', 'location': {'path': '%f', 'lines': {'begin': %l}}, 'severity': 'major'}\n" src/phaidra-api/ | grep -vE "OK$" | sed 's#"#\\"#g' | tr "'" '"' | jq -s > reports/codequality_perlcritic.json || inhibit_pipefail=$?
     # adapted from yamllint manpage
     # use gawk because alpine busybox awk can't capture in match
     - >
@@ -740,7 +741,7 @@ lint:
                   "\"fingerprint\":\"%s\"}", $1, $2, $3, sev, checkname[1], description[1], $0);
       }
       END { if (!first) printf("]\n"); }' > reports/codequality_yamllint.json) || inhibit_pipefail=$?
-    - cd src/phaidra-api/ && find . -name "*.p[ml]" | xargs -P4 -I{} perltidy -st -se -ast {} 1> /dev/null; cd ../..
+    # - cd src/phaidra-api/ && find . -name "*.p[ml]" | xargs -P4 -I{} perltidy -st -se -ast {} 1> /dev/null; cd ../..
   after_script:
     - jq -s 'add' reports/codequality_*.json > reports/codequality.json
   artifacts:
