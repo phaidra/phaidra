@@ -95,6 +95,7 @@ export default {
     },
     mappingOptions () {
       const labels = {
+        // until we find better labels
         'univie-default': 'univie-default',
         'vetmeduni-default': 'vetmeduni-default'
       }

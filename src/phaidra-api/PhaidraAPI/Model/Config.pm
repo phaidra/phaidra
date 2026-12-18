@@ -31,6 +31,7 @@ sub hydrate_public_config_doc {
     $doc->{data_ot4rt} = $decoded if defined $decoded;
   }
 
+  # make univie-default the default for backward compatibility
   if (ref $doc->{marcimportmappings} ne 'ARRAY' || !@{$doc->{marcimportmappings}}) {
     $doc->{marcimportmappings} = ['univie-default'];
   }
