@@ -4,7 +4,17 @@
       <h3 class="text-title-large font-weight-light mb-4">{{ $t('Catalog import') }}</h3>
     </v-row>
     <v-row no-gutters justify="center" class="mt-4">
-      <v-col cols="12" md="4">
+      <v-col cols="12" md="3">
+        <v-select
+          v-model="selectedMapping"
+          :items="mappingOptions"
+          item-title="title"
+          item-value="value"
+          :label="$t('MARC mapping')"
+          variant="filled"
+        />
+      </v-col>
+      <v-col cols="12" md="4" class="ml-md-2">
         <v-text-field
           v-model="acNumber"
           :error-messages="errors"
@@ -18,7 +28,7 @@
         <v-btn
           class="mx-2"
           color="primary"
-          :disabled="loading || !normalizedAcNumber"
+          :disabled="loading || !normalizedAcNumber || !selectedMapping"
           :loading="loading"
           @click="fetchMetadata"
         >
@@ -63,6 +73,10 @@ export default {
     externalForm: {
       type: Object,
       required: true
+    },
+    availableMappings: {
+      type: Array,
+      default: () => ['univie-default']
     }
   },
   emits: ['load-form'],
@@ -71,12 +85,34 @@ export default {
       acNumber: '',
       errors: [],
       jsonld: null,
-      loading: false
+      loading: false,
+      selectedMapping: null
     }
   },
   computed: {
     normalizedAcNumber () {
       return this.acNumber.trim()
+    },
+    mappingOptions () {
+      const labels = {
+        'univie-default': 'univie-default',
+        'vetmeduni-default': 'vetmeduni-default'
+      }
+      return this.availableMappings
+        .filter(mapping => labels[mapping])
+        .map(mapping => ({ title: this.$t(labels[mapping]), value: mapping }))
+    }
+  },
+  watch: {
+    mappingOptions: {
+      immediate: true,
+      handler (options) {
+        if (options.length === 1) {
+          this.selectedMapping = options[0].value
+        } else if (!options.some(option => option.value === this.selectedMapping)) {
+          this.selectedMapping = null
+        }
+      }
     }
   },
   methods: {
@@ -97,7 +133,8 @@ export default {
       try {
         const response = await this.$axios.request({
           method: 'GET',
-          url: `/alma/${encodeURIComponent(this.normalizedAcNumber)}/jsonld`
+          url: `/alma/${encodeURIComponent(this.normalizedAcNumber)}/jsonld`,
+          params: { mapping: this.selectedMapping }
         })
         if (!response.data?.jsonld) {
           throw new Error(this.$t('No metadata found'))

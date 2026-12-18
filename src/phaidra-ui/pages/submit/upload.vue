@@ -20,6 +20,7 @@
           :feedback-context="'Upload'"
           :doiImport="instanceconfig.doiImport"
           :catalog-import="hasCatalogImportCapability"
+          :catalog-import-mappings="catalogImportMappings"
           :disableChecksum="instanceconfig.disableChecksum"
           :deferred-upload="deferredUploadMode"
           :external-jobs="submitJobs"
@@ -67,6 +68,11 @@ export default {
   computed: {
     hasCatalogImportCapability() {
       return useRootStore().capabilities.includes('submit_form:catalogfetchupload')
+    },
+    catalogImportMappings() {
+      return Array.isArray(this.instanceconfig.marcimportmappings) && this.instanceconfig.marcimportmappings.length
+        ? this.instanceconfig.marcimportmappings
+        : ['univie-default']
     }
   },
   data() {

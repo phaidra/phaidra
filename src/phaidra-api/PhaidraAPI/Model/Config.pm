@@ -24,9 +24,17 @@ sub _decode_data_ot4rt_from_storage {
 
 sub hydrate_public_config_doc {
   my ($self, $doc) = @_;
-  return $doc unless ref $doc eq 'HASH' && exists $doc->{data_ot4rt};
-  my $decoded = _decode_data_ot4rt_from_storage($doc->{data_ot4rt});
-  $doc->{data_ot4rt} = $decoded if defined $decoded;
+  return $doc unless ref $doc eq 'HASH';
+
+  if (exists $doc->{data_ot4rt}) {
+    my $decoded = _decode_data_ot4rt_from_storage($doc->{data_ot4rt});
+    $doc->{data_ot4rt} = $decoded if defined $decoded;
+  }
+
+  if (ref $doc->{marcimportmappings} ne 'ARRAY' || !@{$doc->{marcimportmappings}}) {
+    $doc->{marcimportmappings} = ['univie-default'];
+  }
+
   return $doc;
 }
 

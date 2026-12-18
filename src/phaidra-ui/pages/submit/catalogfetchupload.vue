@@ -32,6 +32,16 @@
       </v-autocomplete>
       </v-col>
       <v-col cols="3">
+        <v-select
+          v-model="selectedMapping"
+          :items="mappingOptions"
+          item-title="title"
+          item-value="value"
+          variant="filled"
+          :label="$t('MARC mapping')"
+        ></v-select>
+      </v-col>
+      <v-col cols="3">
         <v-text-field
           v-model="acnumber"
           variant="filled"
@@ -39,7 +49,7 @@
         ></v-text-field>
       </v-col>
       <v-col cols="3">
-        <v-btn color="success" variant="elevated" @click="fetchMetadata()">{{  $t('Fetch metadata') }}</v-btn>
+        <v-btn color="success" variant="elevated" :disabled="!selectedMapping" @click="fetchMetadata()">{{  $t('Fetch metadata') }}</v-btn>
         <v-btn class="mr-4" color="primary" variant="elevated" @click="upload()" :disabled="!uploadEnabled">{{  'Upload ' + (createmethod === 'unknown' ? 'data' : createmethod) }}</v-btn>
       </v-col>
     </v-row>
@@ -121,6 +131,16 @@ export default {
   },
   mixins: [context, config, vocabulary],
   computed: {
+    mappingOptions() {
+      const labels = {
+        'univie-default': 'University of Vienna (default)',
+        'vetmeduni-default': 'Veterinary Medicine University Vienna (default)'
+      }
+      const configured = Array.isArray(this.instanceconfig.marcimportmappings) && this.instanceconfig.marcimportmappings.length
+        ? this.instanceconfig.marcimportmappings
+        : ['univie-default']
+      return configured.filter(value => labels[value]).map(value => ({ title: this.$t(labels[value]), value }))
+    },
     uploadEnabled() {
       return this.licensefield.value !== '' && 
       this.filefield.value !== '' && 
@@ -134,6 +154,7 @@ export default {
       jsonldOrig: {},
       rights: {},
       acnumber: '',
+      selectedMapping: null,
       createmethod: 'unknown',
       uploadBtnLabel: 'Upload data',
       uploadProgress: 0,
@@ -263,7 +284,8 @@ export default {
       try {
         let response = await this.$axios.request({
           method: 'GET',
-          url: '/alma/' + this.acnumber + '/jsonld'
+          url: '/alma/' + this.acnumber + '/jsonld',
+          params: { mapping: this.selectedMapping }
         })
         if (response.data) {
           this.jsonldOrig = response.data.jsonld
@@ -431,6 +453,18 @@ export default {
       }
 
       this.mergeFormFieldsToJsonld()
+    }
+  },
+  watch: {
+    mappingOptions: {
+      immediate: true,
+      handler(options) {
+        if (options.length === 1) {
+          this.selectedMapping = options[0].value
+        } else if (!options.some(option => option.value === this.selectedMapping)) {
+          this.selectedMapping = null
+        }
+      }
     }
   }
 };

@@ -8,6 +8,23 @@ use Switch;
 use base qw/Mojo::Base/;
 
 sub get_jsonld {
+  my ($self, $c, $marcjson, $mapping) = @_;
+  $mapping //= 'univie-default';
+
+  return $self->_get_jsonld_univie($c, $marcjson) if $mapping eq 'univie-default';
+  return $self->_get_jsonld_vetmeduni($c, $marcjson) if $mapping eq 'vetmeduni-default';
+
+  return {
+    alerts => [{type => 'error', msg => "Unknown MARC mapping: $mapping"}],
+    status => 400
+  };
+}
+
+sub available_mappings {
+  return ['univie-default', 'vetmeduni-default'];
+}
+
+sub _get_jsonld_univie {
   my $self     = shift;
   my $c        = shift;
   my $marcjson = shift;
@@ -366,6 +383,135 @@ sub get_jsonld {
   $res->{status} = 200;
 
   return $res;
+}
+
+sub _get_jsonld_vetmeduni {
+  my ($self, $c, $marcjson) = @_;
+  my $res    = $self->_get_jsonld_univie($c, $marcjson);
+  my $jsonld = $res->{jsonld};
+
+  # CSV rule for MARC 264 $a/$b: do not import publication place or publisher.
+  delete $jsonld->{'bf:provisionActivity'};
+
+  # CSV rule for MARC 300 $a: replace the default extent mapping with schema:numberOfPages below.
+  delete $jsonld->{'rdau:P60550'};
+
+  # CSV rules for MARC 500 $a and 546 $a: do not import these fields as remarks.
+  if ($jsonld->{'bf:note'}) {
+    @{$jsonld->{'bf:note'}} = grep {($_->{'@type'} // '') ne 'phaidra:Remark'} @{$jsonld->{'bf:note'}};
+    delete $jsonld->{'bf:note'} unless @{$jsonld->{'bf:note'}};
+  }
+
+  my (%excluded_keywords, %excluded_contributors);
+  my @languages;
+  foreach my $field (@{_ensure_array($marcjson->{datafield})}) {
+    next unless ref $field eq 'HASH';
+    my $tag = $field->{'@tag'} // '';
+
+    # CSV rule for MARC 041 $a: import every recorded language, not only the first one.
+    if ($tag eq '041') {
+      foreach my $subfield (@{_ensure_array($field->{subfield})}) {
+        next unless ref $subfield eq 'HASH' && ($subfield->{'@code'} // '') eq 'a';
+        my $language = lc($subfield->{'#text'} // '');
+        $language = 'deu' if $language eq 'ger';
+        push @languages, $language if $language;
+      }
+    }
+    # CSV rule for MARC 245 $c: do not import the statement of responsibility as role:ctb.
+    elsif ($tag eq '245') {
+      foreach my $subfield (@{_ensure_array($field->{subfield})}) {
+        $excluded_contributors{$subfield->{'#text'}} = 1
+          if ref $subfield eq 'HASH' && ($subfield->{'@code'} // '') eq 'c' && defined $subfield->{'#text'};
+      }
+    }
+    # CSV rule for MARC 655 $a: do not import the genre/form term as dce:subject.
+    elsif ($tag eq '655') {
+      foreach my $subfield (@{_ensure_array($field->{subfield})}) {
+        $excluded_keywords{$subfield->{'#text'}} = 1
+          if ref $subfield eq 'HASH' && ($subfield->{'@code'} // '') eq 'a' && defined $subfield->{'#text'};
+      }
+    }
+  }
+
+  $jsonld->{'dcterms:language'} = \@languages if @languages;
+  _remove_matching_entities($jsonld, 'role:ctb', 'schema:name', \%excluded_contributors);
+  _remove_matching_entities($jsonld, 'dce:subject', 'skos:prefLabel', \%excluded_keywords);
+
+  my $primary_language = _determine_language($marcjson);
+  foreach my $field (@{_ensure_array($marcjson->{datafield})}) {
+    next unless ref $field eq 'HASH';
+    my $tag = $field->{'@tag'} // '';
+
+    # CSV rules for MARC 502: map $b to a PHAIDRA thesis type, combine $b/$c/$d
+    # into a hyphen-separated bf:Note, and use the year from $d as dcterms:date.
+    if ($tag eq '502') {
+      my %values;
+      foreach my $subfield (@{_ensure_array($field->{subfield})}) {
+        next unless ref $subfield eq 'HASH';
+        push @{$values{$subfield->{'@code'}}}, $subfield->{'#text'} if defined $subfield->{'#text'};
+      }
+
+      my %thesis_types = (
+        'Bachelorarbeit'      => 'Z3K6-SWVD',
+        'Diplomarbeit'        => '9E94-E3F8',
+        'Dissertation'        => '1PHE-7VMS',
+        'Habilitationsschrift' => '9ZSV-CVJH',
+        'Magisterarbeit'      => 'ST05-F6SP',
+        'Masterarbeit'        => 'P2YP-BMND'
+      );
+      foreach my $type (@{$values{b} // []}) {
+        push @{$jsonld->{'edm:hasType'}}, "https://pid.phaidra.org/vocabulary/$thesis_types{$type}"
+          if $thesis_types{$type};
+      }
+
+      my @note_parts = map {@{$values{$_} // []}} qw(b c d);
+      if (@note_parts) {
+        my $label = {'@value' => join(' - ', @note_parts)};
+        $label->{'@language'} = $primary_language if defined $primary_language;
+        push @{$jsonld->{'bf:note'}}, {'@type' => 'bf:Note', 'skos:prefLabel' => [$label]};
+      }
+      $jsonld->{'dcterms:date'} = [@{$values{d}}] if $values{d} && @{$values{d}};
+    }
+    # CSV rules for MARC 971 $a: indicator 0 is a degree supervisor, 1 an assessor,
+    # and 2 a co-advisor.
+    elsif ($tag eq '971') {
+      my %roles = ('0' => 'role:dgs', '1' => 'role:assessor', '2' => 'role:coadvisor');
+      my $role = $roles{$field->{'@ind1'} // ''};
+      next unless $role;
+      my (undef, $entity) = _person_role($field);
+      push @{$jsonld->{$role}}, $entity;
+    }
+    # CSV rule for MARC 300 $a: import the Alma field text as schema:numberOfPages.
+    elsif ($tag eq '300') {
+      foreach my $subfield (@{_ensure_array($field->{subfield})}) {
+        push @{$jsonld->{'schema:numberOfPages'}}, $subfield->{'#text'}
+          if ref $subfield eq 'HASH' && ($subfield->{'@code'} // '') eq 'a' && defined $subfield->{'#text'};
+      }
+    }
+    # CSV rule for MARC 776 $o: import a DOI identifier without a doi.org URL prefix.
+    elsif ($tag eq '776') {
+      foreach my $subfield (@{_ensure_array($field->{subfield})}) {
+        next unless ref $subfield eq 'HASH' && ($subfield->{'@code'} // '') eq 'o';
+        my $doi = $subfield->{'#text'} // '';
+        $doi =~ s/^\s*(?:https?:\/\/(?:dx\.)?doi\.org\/|doi:\s*)//i;
+        $doi =~ s/\s+$//;
+        push @{$jsonld->{'rdam:P30004'}}, {'@type' => 'ids:doi', '@value' => $doi} if $doi;
+      }
+    }
+  }
+
+  return $res;
+}
+
+sub _remove_matching_entities {
+  my ($jsonld, $predicate, $label_predicate, $excluded) = @_;
+  return unless $jsonld->{$predicate} && %{$excluded};
+
+  @{$jsonld->{$predicate}} = grep {
+    my $entity = $_;
+    !grep {defined $_->{'@value'} && $excluded->{$_->{'@value'}}} @{$entity->{$label_predicate} // []};
+  } @{$jsonld->{$predicate}};
+  delete $jsonld->{$predicate} unless @{$jsonld->{$predicate}};
 }
 
 sub _strip_article_signs {

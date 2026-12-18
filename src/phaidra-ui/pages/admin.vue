@@ -406,6 +406,19 @@
                 </v-row>
                 <v-row>
                   <v-col>
+                    <v-select
+                      :label="$t('Available MARC mappings')"
+                      v-model="parsedPublicConfigData.marcimportmappings"
+                      :items="marcImportMappingOptions"
+                      item-title="title"
+                      item-value="value"
+                      multiple
+                    ></v-select>
+                  </v-col>
+                  <v-col cols="6" class="mt-4">{{ $t('Mappings users can select during catalog import.') }}</v-col>
+                </v-row>
+                <v-row>
+                  <v-col>
                     <v-checkbox
                       :label="$t('Enable Resource Link')"
                       v-model="parsedPublicConfigData.enableresourcelink"
@@ -1765,6 +1778,10 @@ export default {
       configAsJSONToImport: '',
       reportSending: false,
       logLevelOptions: ['trace', 'debug', 'info', 'warn', 'error', 'fatal'],
+      marcImportMappingOptions: [
+        { title: 'univie-default', value: 'univie-default' },
+        { title: 'vetmeduni-default', value: 'vetmeduni-default' }
+      ],
       emailTemplateDefinitions: [
         {
           key: 'passwordresetemail',
@@ -2063,6 +2080,9 @@ export default {
       this.selectedTemplateId = response?.data?.public_config?.defaulttemplateid
       if (response?.data?.public_config) {
         this.parsedPublicConfigData = { ...response?.data?.public_config }
+        if (!Array.isArray(this.parsedPublicConfigData.marcimportmappings) || !this.parsedPublicConfigData.marcimportmappings.length) {
+          this.parsedPublicConfigData.marcimportmappings = ['univie-default']
+        }
 
         // Remove any API field from config to prevent conflicts
         if (this.parsedPublicConfigData?.api) {
@@ -2090,6 +2110,9 @@ export default {
       } else {
         if (useRootStore()?.instanceconfig) {
           this.parsedPublicConfigData = { ...useRootStore().instanceconfig }
+        }
+        if (!Array.isArray(this.parsedPublicConfigData.marcimportmappings) || !this.parsedPublicConfigData.marcimportmappings.length) {
+          this.parsedPublicConfigData.marcimportmappings = ['univie-default']
         }
       }
 

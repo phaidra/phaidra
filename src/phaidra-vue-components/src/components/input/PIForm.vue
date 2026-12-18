@@ -948,6 +948,7 @@
       <v-window-item value="catalogImport" v-if="catalogImport" class="pa-4">
         <p-catalog-import
           :external-form="form"
+          :available-mappings="catalogImportMappings"
           @load-form="loadFormFromCatalogImport"
         ></p-catalog-import>
       </v-window-item>
@@ -1267,6 +1268,10 @@ export default {
     catalogImport: {
       type: Boolean,
       default: false
+    },
+    catalogImportMappings: {
+      type: Array,
+      default: () => ['univie-default']
     },
     feedbackUser: {
       type: Object

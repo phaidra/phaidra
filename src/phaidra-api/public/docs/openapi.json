@@ -14885,6 +14885,19 @@
                             "type": "string"
                         },
                         "description": "AC number of the record (matched against MARC field 009 via the Alma SRU 'local_control_field_009' index)"
+                    },
+                    {
+                        "in": "query",
+                        "name": "mapping",
+                        "required": false,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "univie-default",
+                                "vetmeduni-default"
+                            ]
+                        },
+                        "description": "Configured MARC-to-JSON-LD mapping to apply. The sole configured mapping is used automatically; with multiple mappings, Univie remains the compatibility default when enabled."
                     }
                 ],
                 "responses": {

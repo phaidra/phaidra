@@ -74,6 +74,7 @@
         :forcePreview="instanceconfig.forcePreview"
         :doiImport="instanceconfig.doiImport"
         :catalog-import="hasCatalogImportCapability"
+        :catalog-import-mappings="catalogImportMappings"
         :disableChecksum="instanceconfig.disableChecksum"
         :hideContainedInPages="instanceconfig.hideContainedInPages"
         v-on:load-form="form = $event" 
@@ -142,6 +143,11 @@ export default {
     },
     hasCatalogImportCapability() {
       return useRootStore().capabilities.includes('submit_form:catalogfetchupload')
+    },
+    catalogImportMappings() {
+      return Array.isArray(this.instanceconfig.marcimportmappings) && this.instanceconfig.marcimportmappings.length
+        ? this.instanceconfig.marcimportmappings
+        : ['univie-default']
     },
   },
   data() {

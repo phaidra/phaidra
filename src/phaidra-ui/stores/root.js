@@ -73,6 +73,7 @@ export const useRootStore = defineStore('root', {
       'feedback',
       'disableUploader',
       'doiImport',
+      'marcimportmappings',
       'enableresourcelink',
       'addannotation',
       'disableimagetools',
