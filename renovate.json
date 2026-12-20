@@ -35,6 +35,12 @@
       "matchDatasources": ["github-tags"],
       "matchPackageNames": ["mrdoob/three.js"],
       "versioning": "loose"
+    },
+    {
+      "matchFileNames": ["k8s/helm/**"],
+      "additionalBranchPrefix": "helm-",
+      "commitMessagePrefix": "[helm] ",
+      "addLabels": ["helm"]
     }
   ]
 }
