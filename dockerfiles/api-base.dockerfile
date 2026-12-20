@@ -1,4 +1,4 @@
-FROM ubuntu:jammy-20260210.1 AS builder
+FROM ubuntu:26.04 AS builder
 RUN <<EOF
 apt-get --quiet update
 apt-get install --yes --quiet --no-install-recommends unzip
@@ -59,7 +59,7 @@ RUN npm ci --no-audit --no-fund
 COPY build/mirador-build/ ./
 RUN npm run build
 
-FROM ubuntu:jammy-20260210.1
+FROM ubuntu:26.04
 ENV DEBIAN_FRONTEND=noninteractive
 RUN <<EOF
 apt-get --quiet update

@@ -1,4 +1,4 @@
-FROM ubuntu:jammy-20260210.1
+FROM ubuntu:26.04
 ENV DEBIAN_FRONTEND=noninteractive
 
 RUN <<EOF
@@ -37,10 +37,10 @@ apt-get clean
 EOF
 
 
-RUN curl -L -o /tmp/vips.tar.gz https://github.com/libvips/libvips/archive/refs/tags/v8.18.0.tar.gz \
+RUN curl -L -o /tmp/vips.tar.gz https://github.com/libvips/libvips/archive/refs/tags/v8.18.1.tar.gz \
  && cd /tmp \
  && tar xzf vips.tar.gz \
- && cd libvips-8.18.0 \
+ && cd libvips-8.18.1 \
  && meson setup build --buildtype=release --prefix=/usr \
  && cd build \
  && meson compile \
@@ -48,7 +48,7 @@ RUN curl -L -o /tmp/vips.tar.gz https://github.com/libvips/libvips/archive/refs/
  && meson install \
  && ldconfig \
  && cd / \
- && rm -rf /tmp/libvips-8.18.0 /tmp/vips.tar.gz
+ && rm -rf /tmp/libvips-8.18.1 /tmp/vips.tar.gz
 
 
 RUN mkdir -pv /opt/agent-libvips
