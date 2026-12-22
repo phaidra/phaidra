@@ -21,7 +21,7 @@ RUN sed -i '/<dependencies>/a \
 # Build with maven
 RUN mvn clean package -DskipTests
 
-FROM eclipse-temurin:11-jre-jammy AS app
+FROM eclipse-temurin:11.0.33_10-jre-jammy AS app
 
 WORKDIR /usr/local/fcrepo-camel-toolbox
 
