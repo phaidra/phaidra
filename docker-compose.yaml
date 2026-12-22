@@ -576,7 +576,7 @@ services:
   ############### opa ###############
   opa:
     hostname: "opa"
-    image: openpolicyagent/opa:1.19.1
+    image: openpolicyagent/opa:1.23.3
     <<: [*common, *logs]
     command:
       [
