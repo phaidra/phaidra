@@ -222,7 +222,12 @@ sub edit_template_admin {
 
   my $public        = ($self->param('public') eq 'true') ? true : false;
   my $validationfnc = $self->param('validationfnc');
-  $self->mongo->get_collection('jsonldtemplates')->update_one({tid => $tid}, {'$set' => {public => $public, validationfnc => $validationfnc, updated => time}});
+  my $set           = {public => $public, validationfnc => $validationfnc, updated => time};
+  my $name          = $self->param('name');
+  if (defined($name)) {
+    $set->{name} = $name;
+  }
+  $self->mongo->get_collection('jsonldtemplates')->update_one({tid => $tid}, {'$set' => $set});
   $self->render(json => $res, status => $res->{status});
 }
 
@@ -237,8 +242,9 @@ sub edit_template {
   }
   my $tid = $self->stash('tid');
 
+  my $name = $self->param('name');
   my $form = $self->param('form');
-  unless (defined($form)) {
+  unless (defined($form) || defined($name)) {
     $self->render(json => {alerts => [{type => 'error', msg => 'No form sent'}]}, status => 400);
     return;
   }
@@ -247,26 +253,28 @@ sub edit_template {
 
   my $tag = $self->param('tag');
 
-  eval {
-    if (ref $form eq 'Mojo::Upload') {
-      $self->app->log->debug("form sent as file param");
-      $form = $form->asset->slurp;
-      $form = decode_json($form);
-    }
-    else {
-      $form = decode_json(b($form)->encode('UTF-8'));
-    }
-  };
+  if (defined($form)) {
+    eval {
+      if (ref $form eq 'Mojo::Upload') {
+        $self->app->log->debug("form sent as file param");
+        $form = $form->asset->slurp;
+        $form = decode_json($form);
+      }
+      else {
+        $form = decode_json(b($form)->encode('UTF-8'));
+      }
+    };
 
-  if ($@) {
-    $self->app->log->error("Error: $@");
-    unshift @{$res->{alerts}}, {type => 'error', msg => $@};
-    $res->{status} = 400;
-    $self->render(json => $res, status => $res->{status});
-    return;
+    if ($@) {
+      $self->app->log->error("Error: $@");
+      unshift @{$res->{alerts}}, {type => 'error', msg => $@};
+      $res->{status} = 400;
+      $self->render(json => $res, status => $res->{status});
+      return;
+    }
+
+    _strip_ot4rt_from_form($form);
   }
-
-  _strip_ot4rt_from_form($form);
 
   my $owner;
   if ($self->stash('remote_user')) {
@@ -276,7 +284,14 @@ sub edit_template {
     $owner = $self->stash->{basic_auth_credentials}->{username};
   }
 
-  $self->mongo->get_collection('jsonldtemplates')->update_one({tid => $tid, owner => $owner}, {'$set' => {form => $form, updated => time}});
+  my $set = {updated => time};
+  if (defined($form)) {
+    $set->{form} = $form;
+  }
+  if (defined($name)) {
+    $set->{name} = $name;
+  }
+  $self->mongo->get_collection('jsonldtemplates')->update_one({tid => $tid, owner => $owner}, {'$set' => $set});
   if ($rights) {
     $self->mongo->get_collection('jsonldtemplates')->update_one({tid => $tid, owner => $owner}, {'$set' => {rights => decode_json(b($rights)->encode('UTF-8')), updated => time}});
   }

@@ -60,9 +60,25 @@
         <span v-if="isDefaultSelect">{{ $t('Select') }}</span>
         <span v-else-if="item.tid !== selectedTemplateId">{{ $t('Load') }}</span>
       </v-btn>
+      <v-btn v-if="type === 'navtemplate'" variant="text" color="primary" @click="renameTemplateDialog(item)">{{ $t('Rename') }}</v-btn>
       <v-btn v-if="type === 'navtemplate'" variant="text" color="btnred" @click="deleteTemplateDialog(item)">{{ $t('Delete') }}</v-btn>
     </template>
   </v-data-table>
+  <v-dialog v-model="renameDialog" max-width="500px" v-if="templateToRename">
+    <v-card>
+      <v-card-title class="text-title-large font-weight-light text-white">
+        {{ $t('Rename template') }}
+      </v-card-title>
+      <v-card-text>
+        <v-text-field class="mt-4" hide-details single-line v-model="renameName" :label="$t('Template name')" variant="filled"></v-text-field>
+      </v-card-text>
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn :loading="loading" :disabled="loading" variant="outlined" @click="renameDialog = false">{{ $t('Cancel') }}</v-btn>
+        <v-btn :loading="loading" :disabled="loading" color="primary" @click="renameTemplate()">{{ $t('Save') }}</v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-dialog>
   <v-dialog v-model="deleteDialog" max-width="500px" v-if="templateToDelete">
     <v-card>
       <v-card-title class="text-title-large font-weight-light text-white">
@@ -119,6 +135,9 @@ export default {
       templates: [],
       deleteDialog: false,
       templateToDelete: null,
+      renameDialog: false,
+      templateToRename: null,
+      renameName: '',
       loading: false,
       templateSearch: '',
     }
@@ -183,6 +202,41 @@ export default {
         useRootStore().setAlerts([{ type: 'danger', msg: error }])
       } finally {
         this.loading = false
+      }
+    },
+    renameTemplateDialog: function (template) {
+      this.templateToRename = template
+      this.renameName = template.name
+      this.renameDialog = true
+    },
+    renameTemplate: async function () {
+      this.loading = true
+      try {
+        var httpFormData = new FormData()
+        httpFormData.append('name', this.renameName)
+        if (useRootStore().user.isadmin) {
+          httpFormData.append('public', this.templateToRename.public || false)
+          httpFormData.append('validationfnc', this.templateToRename.validationfnc || '')
+        }
+        let response = await this.$axios.request({
+          method: 'POST',
+          url: '/jsonld/template/' + (useRootStore().user.isadmin ? 'admin/' : '') + this.templateToRename.tid + '/edit',
+          headers: {
+            'X-XSRF-TOKEN': useRootStore().user.token
+          },
+          data: httpFormData
+        })
+        if (response.data.alerts && response.data.alerts.length > 0) {
+          useRootStore().setAlerts(response.data.alerts)
+        }
+        this.renameDialog = false
+        this.loadTemplates()
+      } catch (error) {
+        console.log(error)
+        useRootStore().setAlerts([{ type: 'danger', msg: error }])
+      } finally {
+        this.loading = false
+        this.templateToRename = null
       }
     },
     deleteTemplateDialog: function (template) {
