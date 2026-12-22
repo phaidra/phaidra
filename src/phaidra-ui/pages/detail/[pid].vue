@@ -4181,6 +4181,9 @@ export default {
     if (pid && /^o:\d+$/.test(String(pid))) {
       this.fetchUsageStats(this, pid)
     }
+    if (this.objectInfo && this.objectInfo.pid === pid) {
+      this.syncDetailMetaFromObject()
+    }
     if (this.showCollectionTree) {
       this.fetchCollectionTree(this.$route.params.pid);
       setTimeout(() => {
