@@ -304,8 +304,6 @@ export default {
       if (options && Object.prototype.hasOwnProperty.call(options, 'collection')) {
         this.inCollection = options.collection || ''
         delete options.collection
-      } else if (this.$route.query.collection) {
-        this.inCollection = this.$route.query.collection
       }
 
       Object.assign(this, options)
