@@ -1,83 +1,97 @@
 services:
   httpd-shib-dev:
+    image: phaidra-local/httpd-shib-base:latest
     build:
       context: .
       dockerfile: dockerfiles/httpd-shib-base.dockerfile
     pull_policy: build
 
   api-local-dev:
+    image: phaidra-local/api-base:latest
     build:
       context: .
       dockerfile: dockerfiles/api-base.dockerfile
     pull_policy: build
 
   api-s3-dev:
+    image: phaidra-local/api-base:latest
     build:
       context: .
       dockerfile: dockerfiles/api-base.dockerfile
     pull_policy: build
 
   agent-libvips-local-dev:
+    image: phaidra-local/agent-libvips-base:latest
     build:
       context: .
       dockerfile: dockerfiles/agent-libvips-base.dockerfile
     pull_policy: build
 
   agent-libvips-s3-dev:
+    image: phaidra-local/agent-libvips-base:latest
     build:
       context: .
       dockerfile: dockerfiles/agent-libvips-base.dockerfile
     pull_policy: build
 
   agent-opencast-dev:
+    image: phaidra-local/agent-opencast-base:latest
     build:
       context: .
       dockerfile: dockerfiles/agent-opencast-base.dockerfile
     pull_policy: build
 
   agent-obj2gltf:
+    image: phaidra-local/agent-obj2gltf:latest
     build:
       context: .
       dockerfile: dockerfiles/agent-obj2gltf.dockerfile
     pull_policy: build
 
   agent-tika:
+    image: phaidra-local/agent-tika:latest
     build:
       context: .
       dockerfile: dockerfiles/agent-tika.dockerfile
     pull_policy: build
 
   agent-unzip:
+    image: phaidra-local/agent-unzip:latest
     build:
       context: .
       dockerfile: dockerfiles/agent-unzip.dockerfile
     pull_policy: build
 
   camel-toolbox:
+    image: phaidra-local/fcrepo-camel-toolbox:latest
     build:
       context: .
       dockerfile: dockerfiles/camel.dockerfile
     pull_policy: build
 
   chronos-dev:
+    image: phaidra-local/chronos-base:latest
     build:
       context: .
       dockerfile: dockerfiles/chronos-base.dockerfile
     pull_policy: build
 
   chronos-s3-dev:
+    image: phaidra-local/chronos-base:latest
     build:
       context: .
       dockerfile: dockerfiles/chronos-base.dockerfile
     pull_policy: build
 
   imageserver-s3:
+    image: phaidra-local/imageserver:latest
     build:
       context: .
       dockerfile: dockerfiles/imageserver.dockerfile
     pull_policy: build
 
   openldap-dev:
+    image: phaidra-local/openldap-dist:latest
     build:
       context: .
       dockerfile: dockerfiles/openldap-dist.dockerfile
