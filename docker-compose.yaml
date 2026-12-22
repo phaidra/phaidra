@@ -1400,7 +1400,7 @@ services:
   ############## fedora ###############
   fedora:
     hostname: "fedora"
-    image: fcrepo/fcrepo:7.0.0-tomcat10
+    image: fcrepo/fcrepo:7.1.0-tomcat10
     <<: [*common, *logs]
     environment:
       <<: [*api_common_env, *hosts]
@@ -1418,7 +1418,7 @@ services:
 
   fedora-s3:
     hostname: "fedora"
-    image: fcrepo/fcrepo:7.0.0-tomcat10
+    image: fcrepo/fcrepo:7.1.0-tomcat10
     <<: [*common, *logs]
     environment:
       <<: [*api_common_env, *hosts]
@@ -1441,7 +1441,7 @@ services:
 
   fedora-local-dev:
     hostname: "fedora"
-    image: fcrepo/fcrepo:7.0.0-tomcat10
+    image: fcrepo/fcrepo:7.1.0-tomcat10
     <<: [*common, *logs]
     environment:
       <<: [*api_common_env, *hosts]
@@ -1459,7 +1459,7 @@ services:
 
   fedora-s3-dev:
     hostname: "fedora"
-    image: fcrepo/fcrepo:7.0.0-tomcat10
+    image: fcrepo/fcrepo:7.1.0-tomcat10
     <<: [*common, *logs]
     environment:
       <<: [*api_common_env, *hosts]
