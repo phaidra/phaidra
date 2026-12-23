@@ -1,4 +1,4 @@
-FROM alpine:3.23
+FROM alpine:3.25
 ARG HANDLE_VERSION=9.3.2
 
 ADD https://www.handle.net/hnr-source/handle-${HANDLE_VERSION}-distribution.tar.gz /opt
