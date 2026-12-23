@@ -1533,7 +1533,7 @@ services:
   ############### ldap manager ###############
   lam:
     hostname: "lam"
-    image: ghcr.io/ldapaccountmanager/lam:9.7
+    image: ghcr.io/ldapaccountmanager/lam:9.8
     <<: [*common, *logs]
     environment:
       <<: [*api_common_env, *hosts]
@@ -1554,7 +1554,7 @@ services:
 
   lam-dev:
     hostname: "lam"
-    image: ghcr.io/ldapaccountmanager/lam:9.7
+    image: ghcr.io/ldapaccountmanager/lam:9.8
     <<: [*common, *logs]
     environment:
       <<: [*api_common_env, *hosts]
