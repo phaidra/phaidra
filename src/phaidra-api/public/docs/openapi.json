@@ -8054,7 +8054,7 @@
         "/jsonld/template/admin/{tid}/edit": {
             "post": {
                 "summary": "Edit template settings",
-                "description": "Sets the 'public' flag and the validation function of any template. Requires permission 'admin_templates_write'. Not available when the API runs in read-only mode. Both fields are always written, so send both.",
+                "description": "Sets the 'public' flag and the validation function of any template. Optionally updates the template name. Requires permission 'admin_templates_write'. Not available when the API runs in read-only mode. Both public and validationfnc are always written, so send both.",
                 "tags": [
                     "templates"
                 ],
@@ -8092,6 +8092,10 @@
                                     "validationfnc": {
                                         "type": "string",
                                         "description": "name of the validation function (empty or omitted clears it)"
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "description": "New template name. Omitted if the name should stay unchanged."
                                     }
                                 }
                             }
@@ -8274,7 +8278,7 @@
         "/jsonld/template/{tid}/edit": {
             "post": {
                 "summary": "Edit template",
-                "description": "Replaces the form (and optionally the rights) of a template owned by the current user. Requires permission 'template_write'. Not available when the API runs in read-only mode. Returns 200 even if no template with this id is owned by the current user (nothing is changed). ot4rt keys are stripped from form fields.",
+                "description": "Replaces the form (and optionally the rights and name) of a template owned by the current user. Requires permission 'template_write'. Not available when the API runs in read-only mode. Returns 200 even if no template with this id is owned by the current user (nothing is changed). ot4rt keys are stripped from form fields. At least one of form or name must be sent.",
                 "tags": [
                     "templates"
                 ],
@@ -8308,11 +8312,12 @@
                                     "rights": {
                                         "type": "object",
                                         "description": "rights JSON (as string)"
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "description": "New template name"
                                     }
-                                },
-                                "required": [
-                                    "form"
-                                ]
+                                }
                             }
                         }
                     }
@@ -8348,7 +8353,7 @@
                         }
                     },
                     "400": {
-                        "description": "Undefined template id, no form sent, or invalid form JSON",
+                        "description": "Undefined template id, no form or name sent, or invalid form JSON",
                         "content": {
                             "application/json": {
                                 "schema": {
