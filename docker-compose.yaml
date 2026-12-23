@@ -1623,7 +1623,7 @@ services:
 
   ############### node-exporter: retrieves host memory usage (scraped by prometheus) ###############
   node-exporter:
-    image: prom/node-exporter:v1.10.2
+    image: prom/node-exporter:v1.13.1
     <<: *common
     profiles:
       [
