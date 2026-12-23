@@ -422,6 +422,7 @@ The override builds all PHAIDRA images used by the selected development profile
 when a corresponding Dockerfile exists in this repository. Replace
 `demo-local-dev` with another development profile as needed. The override also
 supports `agent-opencast-dev` from the `external-opencast-dev` profile.
+The `handle` profile builds both the Handle server and its agent locally.
 
 Do not add a bind mount for `src/phaidra-api` at
 `/usr/local/phaidra/phaidra-api`. It overlaps the Compose watch target and
