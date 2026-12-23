@@ -1693,7 +1693,7 @@ services:
 
   varnish-exporter:
     hostname: "varnish-exporter"
-    image: ghcr.io/otto-de/prometheus-varnish-exporter:1.8.1-varnish-8.0.0
+    image: ghcr.io/otto-de/prometheus-varnish-exporter:1.8.3-varnish-8.0.0
     volumes:
       - varnish-lib:/var/lib/varnish
     <<: [*common, *logs]
