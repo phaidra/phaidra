@@ -20,9 +20,9 @@ find /mnt/database-dumps -type f \
     grep \/ || printf "### nothing older than 30 days, doing nothing.\n"
 printf "############################################################\n"
 printf "### deleting old solr phaidra backups: #####################\n"
-find /mnt/database-dumps -type d \
+find /mnt/database-dumps -mindepth 1 -maxdepth 1 -type d \
      -name "solr-backup-*" \
-     -ctime +30 -delete -print | \
+     -ctime +30 -print -exec rm -rf -- {} + | \
     grep \/ || printf "### nothing older than 30 days, doing nothing.\n"
 printf "############################################################\n"
 printf "### done. ##################################################\n"
