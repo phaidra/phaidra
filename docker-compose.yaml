@@ -1643,7 +1643,7 @@ services:
 
   ############### cadvisor: retrieves container metrics (scraped by prometheus) ###############
   cadvisor:
-    image: ghcr.io/google/cadvisor:v0.61.1
+    image: ghcr.io/google/cadvisor:v0.62.0
     <<: *common
     volumes:
       - /:/rootfs:ro
