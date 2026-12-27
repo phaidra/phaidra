@@ -52,7 +52,7 @@ ADD https://iptoasn.com/data/ip2country-v4.tsv.gz /ip2country/ip2country-v4.tsv.
 ADD https://iptoasn.com/data/ip2country-v6.tsv.gz /ip2country/ip2country-v6.tsv.gz
 RUN gunzip /ip2country/ip2country-v4.tsv.gz /ip2country/ip2country-v6.tsv.gz
 
-FROM node:18-bookworm-slim AS mirador-builder
+FROM node:26-bookworm-slim AS mirador-builder
 WORKDIR /mirador-build
 COPY build/mirador-build/package.json build/mirador-build/package-lock.json ./
 RUN npm ci --no-audit --no-fund
